@@ -11,7 +11,6 @@ import { BEASTS } from './beasts.js';
 
 const { sin, cos, PI, abs, min, max, hypot, atan2, random, floor, sign, exp } = Math;
 const i3 = (q) => ['#ffd23f', '#ff7a1e', '#ff3a1e'][q % 3], cl = (x, a, b) => max(a, min(b, x)), wrap = (a) => atan2(sin(a), cos(a)), wd = (d) => { d %= LEN; return d > LEN / 2 ? d - LEN : d < -LEN / 2 ? d + LEN : d; };
-export const LAPS = 5;
 export const ITEMS = {
   frappe: ['Frappé', 'Caffeine boost'], melon: ['Watermelon', 'Rolls straight ahead. Hold ↓ to throw it back'], goose: ['Angry Goose', 'Chases whoever is in front'], oil: ['Olive Oil', 'Extra virgin, extra slippery'],
   eye: ['Evil Eye', 'Blocks one attack'], souvlaki: ['Souvlaki', 'Three skewers, straight ahead'], moussaka: ['Moussaka', 'Eat it, grow huge, flatten people'], pigeon: ['Pigeon', 'Steals a power-up from a rival'], trojan: ['Trojan Horse', 'Drives itself. Beware of Greeks'], plates: ['Opa!', 'Smashes what is after you, shoves rivals away'], tzatziki: ['Tzatziki', 'In the eyes of everyone ahead'], zeus: ['Zeus', 'Shrinks everyone ahead'],
@@ -76,8 +75,8 @@ export class Race {
     this.sheep = Array.from({ length: CROSS?.n || 0 }, (_, i) => { const g = MK[CROSS.kind](); scene.add(g); return { g, o: i * 2.1, d: CROSS.d + i * 6 - 6, x: 0, z: 0, fly: 0, r: { cow: 1.1, roe: .7, armadillo: .5 }[CROSS.kind] || .3 }; });
   }
   clear() { for (const k of this.karts) { if (k.orb) this.scene.remove(k.orb); if (k.horse) this.scene.remove(k.horse); k.hexT = 0; this.hexed(k, k.m.g, 0, 0); k.m.g.visible = false; } for (const s of this.shots) this.drop(s); this.shots = []; this.karts = []; this.events = []; this.hum = []; this.state = 'idle'; }
-  start(players, { auto = false, level = 1 } = {}) {
-    if (!Array.isArray(players)) players = [players]; this.clear(); this.level = level; this.t = -4.2; this.state = 'count'; this.time = 0; this.done = []; this.lastN = 9; for (const b of this.boxes) { b.off = 0; b.g.visible = true; }
+  start(players, { auto = false, level = 1, laps = 5 } = {}) {
+    if (!Array.isArray(players)) players = [players]; this.clear(); this.level = level; this.laps = laps; this.t = -4.2; this.state = 'count'; this.time = 0; this.done = []; this.lastN = 9; for (const b of this.boxes) { b.off = 0; b.g.visible = true; }
     const ids = RIDES.map((r) => r.id).filter((i) => !players.includes(i)).sort(() => random() - .5); ids.push(...players); // humans start at the back
     this.karts = ids.map((id, n) => { const def = RIDES.find((r) => r.id === id), g = gridPos(n), m = this.rides[id]; m.g.visible = true; const L = locate(g.x, g.z); return { id, def, m, x: g.x, y: g.y, z: g.z, h: g.h, v: 0, vy: 0, gy: g.y, gv: 0, air: 0, i: L.i, dist: L.dist, prog: L.dist - LEN, lat: L.lat, lap: 0, ai: !players.includes(id) || auto, pl: players.indexOf(id), player: players.includes(id), giant: 0, trojan: 0, hexT: 0, hex: '', ammo: 0, fell: 0, mh: g.h, gas0: -1, saidAt: -9, steer: 0, drift: 0, charge: 0, tier: 0, boost: 0, spin: 0, safe: 0, shield: 0, shrink: 0, goo: 0, its: [null, null], roll: [0, 0], late: [0, 0], hurt: -99, aimed: -99, kx: 0, kz: 0, yaw: 0, phase: random() * 6, mood: 0, out: 0, scale: 1, lane: (random() - .5) * 6, laneT: 0, use: [0, 0], skill: 1 - n * .006 + random() * .012, rank: n + 1, fin: 0, st: { v: 0, steer: 0, phase: 0, air: 0, spin: 0, boost: 0, mood: 0 }, vmax: (27.6 + def.s[0] * .37) * PACE, acc: .42 + def.s[1] * .115, han: 1.5 + def.s[2] * .12, wt: .6 + def.s[3] * .25, trick: 0, rx: 0 }; });
     this.hum = this.karts.filter((k) => k.player).sort((a, b) => a.pl - b.pl); this.me = this.hum[0];
@@ -157,7 +156,7 @@ export class Race {
     // pads
     if (!k.air && run) for (const [d, l] of PADS) if (abs(wd(d - k.dist)) < 3 && abs(k.lat - l) < 2.5 && k.boost < .5) this.boost(k, 1);
     // laps
-    const lap = floor(k.prog / LEN) + 1; if (lap > k.lap) { k.lap = lap; if (lap > 1 && !k.fin) { if (lap > LAPS) { k.fin = this.time; this.done.push(k); if (k.player) { k.ai = true; k.its = [null, null]; k.place = this.done.length; if (this.hum.every((m) => m.fin)) this.state = 'over'; this.ev('finish', { p: k.pl, rank: k.place }); } } else if (k.player) { this.ev('lap', { p: k.pl, lap, first: !this.karts.some((o) => o !== k && o.player && o.lap >= lap) }); sfx('lap'); } } }
+    const lap = floor(k.prog / LEN) + 1; if (lap > k.lap) { k.lap = lap; if (lap > 1 && !k.fin) { if (lap > this.laps) { k.fin = this.time; this.done.push(k); if (k.player) { k.ai = true; k.its = [null, null]; k.place = this.done.length; if (this.hum.every((m) => m.fin)) this.state = 'over'; this.ev('finish', { p: k.pl, rank: k.place }); } } else if (k.player) { this.ev('lap', { p: k.pl, lap, first: !this.karts.some((o) => o !== k && o.player && o.lap >= lap) }); sfx('lap'); } } }
   }
 
   hit(k, kind, by) {

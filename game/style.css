@@ -49,3 +49,4 @@ html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webk
 #end{padding-right:max(20px,env(safe-area-inset-right))}#end .card{width:400px;max-height:96vh;padding:10px 16px}ol{margin:6px 0 8px}li{padding:1px 8px;font-size:15px;line-height:1.2}li img{width:28px;height:23px}li b{font-size:16px}.card .row button{font-size:16px;padding:6px}#pwhy:empty{display:none}#pause h2{margin-bottom:14px}}
 @media (orientation:portrait){.touch #turn{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;background:var(--blue)}#turn b{font-size:34px;line-height:1.1}}
 [data-art="2"] .lap,[data-art="2"] #time{color:#17141c;text-shadow:0 0 5px #fff,0 0 2px #fff}
+@media (max-height:520px) and (max-width:760px){.cc:not(.cup) span{display:none}.cc b{font-size:17px}}

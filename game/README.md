@@ -1,5 +1,5 @@
 # Rideiculous
-A kart racer without karts. Nine silly rides, six courses, twenty-four power-ups (two belong to each course), one or two players (split screen). Rows of red attacks and blue helps alternate along the road, and you can carry one of each. Every course has its own thing to break open, from amphorae to piñatas. Two courses also exist as paintings, outside the Grand Prix: Starry Cheese (the moon as a Van Gogh) and Sushi No. 8 (the sushi bar as a Kandinsky, moving to the song).
+A kart racer without karts. Nine silly rides, six courses, twenty-four power-ups (two belong to each course), one or two players (split screen). Rows of red attacks and blue helps alternate along the road, and you can carry one of each. Races have 1, 3, 5 or 7 laps. Every course has its own thing to break open, from amphorae to piñatas. Two courses also exist as paintings, outside the Grand Prix: Starry Cheese (the moon as a Van Gogh) and Sushi No. 8 (the sushi bar as a Kandinsky, moving to the song).
 
 Play it at https://metaskepsis.com/rideiculous/ , or run `./play.sh` and open http://127.0.0.1:8871/ . No build step and no internet needed.
 
