@@ -1,5 +1,5 @@
 # Rideiculous
-A kart racer without karts. Eight silly rides, four courses, twenty power-ups (two belong to each course), one or two players.
+A kart racer without karts. Nine silly rides, four courses, twenty power-ups (two belong to each course), one or two players.
 
 Play it at https://metaskepsis.com/rideiculous/ , or run `./play.sh` and open http://127.0.0.1:8871/ . No build step and no internet needed.
 
@@ -10,7 +10,7 @@ Play it at https://metaskepsis.com/rideiculous/ , or run `./play.sh` and open ht
 
 ## Code
 - `src/levels.js` course data; `src/track.js` spline, height field, gaps; `src/kit.js` shared materials, roads, sky, crowd.
-- `src/island.js`, `alps.js`, `kitchen.js`, `olympus.js` the scenery. Every model is code (`src/sdf.js`, `src/rides.js`).
+- `src/island.js`, `alps.js`, `kitchen.js`, `olympus.js` the scenery. Nearly every model is code (`src/sdf.js`, `src/rides.js`); `models/` holds the ones made in Blender, placed with `model()` in `src/kit.js`.
 - `src/opening.js` the title screen. `src/race.js` driving, rivals, items. `src/input.js` gamepads and keys. `src/main.js` menus, cameras, split screen, post-processing.
 - `audio/songs`, `audio/lines`: made by `tools/songs.py`, `tools/lines.py` and `tools/voices.py`.
 - Checks: `node simtest.mjs 24 alps` (races without drawing), `node tools/geom.mjs`, `node shots.mjs` (screenshots), `tools/padtest.js` (two fake gamepads), `node tools/phonetest.mjs OUTDIR` (a full race on an emulated phone), `world.html?l=alps` (level viewer). The browser tests need `playwright-core` (or `PW=/path/to/a/file/next/to/node_modules`).

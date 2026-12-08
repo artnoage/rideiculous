@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ell, sph, cap, meshField } from './sdf.js';
 import { S, N, LEN, HF, H, GAPS, ground, roadDist, at, sampleAt, noise, fbm, locate } from './track.js';
-import { W, V, Cx, rnd, tex, grain, road, mtx, put, B, RB, CY, SP, clear, free, idx, ribbon, gapped, roads, kerbs, stripe, furniture, flags, terrain, grass, scatter, crowd, sky, light, tick, vcol, detail, paint, finish, sin, cos, PI, abs, min, max, floor, hypot, atan2 } from './kit.js';
+import { model, W, V, Cx, rnd, tex, grain, road, mtx, put, B, RB, CY, SP, clear, free, idx, ribbon, gapped, roads, kerbs, stripe, furniture, flags, terrain, grass, scatter, crowd, sky, light, tick, vcol, detail, paint, finish, sin, cos, PI, abs, min, max, floor, hypot, atan2 } from './kit.js';
 
 export const SUN = V(-.62, .5, .6).normalize();
 const roadTex = {
@@ -110,7 +110,8 @@ export function build(scene) {
   const lm = new THREE.InstancedMesh(new THREE.SphereGeometry(.27, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.8, .9) }), lamps.length); lamps.forEach((p, i) => lm.setMatrixAt(i, mtx(...p))); W.g.add(lm);
   const table = (x, y, z) => { put(CY(.62, .62, .07, 16), mtx(x, y + .85, z), WHITE); put(CY(.05, .05, .85, 6), mtx(x, y + .43, z), '#26364a'); for (const a of [.4, 2.5, 4.6]) { const X = x + cos(a) * 1.05, Z = z + sin(a) * 1.05; put(B(.48, .07, .48), mtx(X, y + .5, Z, -a), BLUE); put(B(.07, .6, .48), mtx(X + cos(a) * .22, y + .82, Z + sin(a) * .22, -a), BLUE); for (const q of [-1, 1]) put(B(.06, .5, .4), mtx(X + cos(a) * q * .18, y + .25, Z + sin(a) * q * .18, -a), BLUE); } };
   const parasol = (x, y, z, c1, c2, r = 1.7) => { put(CY(.05, .05, 2.7, 6), mtx(x, y + 1.35, z), '#fffaf0'); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2, b = (i + 1) / 10 * PI * 2, g = new THREE.BufferGeometry(); const p = [0, .75, 0, cos(b) * r, 0, sin(b) * r, cos(a) * r, 0, sin(a) * r]; g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); put(g, mtx(x, y + 2.35, z), i % 2 ? c1 : c2); } };
-  for (let x = -60; x < 60; x += 9) { const s = at(idx(x, 100)), l = -(s.hw + 3.7), px = s.x + s.nx * l, pz = s.z + s.nz * l; table(px, s.y - .1, pz); if (rnd() < .7) parasol(px + .2, s.y - .1, pz - .2, ['#1f6fd0', '#e2483d', '#2aa3a0'][floor(rnd() * 3)], '#fffaf0'); }
+  const TX = 12, ts = at(idx(TX, 100)), truck = [ts.x - ts.nx * (ts.hw + 3.9), ts.z - ts.nz * (ts.hw + 3.9)]; model('melon-truck', mtx(truck[0], ts.y - .08, truck[1], atan2(-ts.tx, -ts.tz) + .12, 1.55)); // Blender; its table stands behind it
+  for (let x = -60; x < 60; x += 9) { const s = at(idx(x, 100)), l = -(s.hw + (x === TX ? 6.6 : 3.7)), px = s.x + s.nx * l, pz = s.z + s.nz * l; table(px, s.y - .1, pz); if (rnd() < .7) parasol(px + .2, s.y - .1, pz - .2, ['#1f6fd0', '#e2483d', '#2aa3a0'][floor(rnd() * 3)], '#fffaf0'); }
   const FC = ['#1f6fd0', '#fffaf0', '#ffd23f', '#e2483d'];
   for (const [x, z] of [[20, 100], [70, 97], [139, 50], [140, 22], [88, 3], [50, -2], [-176, -27], [-204, 8], [-195, 54]]) flags(idx(x, z), FC);
 
@@ -139,7 +140,7 @@ export function build(scene) {
 
 
   finish();
-  crowd([[0, 130, 1, .6], [idx(133, 62), idx(40, -18), 3, .5], [idx(60, -127), idx(-20, -106), 2, .5], [idx(-176, -26), idx(-200, 48), 2, .5]]);
+  crowd([[0, 130, 1, .6], [idx(133, 62), idx(40, -18), 3, .5], [idx(60, -127), idx(-20, -106), 2, .5], [idx(-176, -26), idx(-200, 48), 2, .5]], { skip: (x, z) => hypot((x - truck[0]) / 3.9, (z - truck[1]) / 2.4) < 1 });
   // ---- seagulls
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, .5, 0, 0, -.45, 1.3, .25, -.15, 0, 0, .5, -1.3, .25, -.15, 0, 0, -.45], 3)); gg.computeVertexNormals(); const gm = new THREE.MeshBasicMaterial({ color: '#fffdf8', side: THREE.DoubleSide });
   for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(gg, gm), r = 14 + rnd() * 30, cx = [10, -170, 90][i % 3] + rnd() * 30, cz = [120, 90, -130][i % 3], h = 14 + rnd() * 14 + (i % 3 === 2 ? 24 : 0), o = rnd() * 6, w = .25 + rnd() * .2; W.g.add(m); tick((t) => { const a = t * w + o; m.position.set(cx + cos(a) * r, h + sin(t + o) * 1.5, cz + sin(a) * r); m.rotation.y = -a; m.scale.y = .4 + sin(t * 7 + o) * 2.2 * (sin(t * .7 + o) > 0 ? 1 : .2); }); }

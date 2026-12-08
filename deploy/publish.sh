@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; root=${1:-/srv/www/rideiculous}; id=$(git rev-parse --short=10 HEAD)
 [[ -z $(git status --porcelain game) ]] || { echo "Commit the changes in game/ first."; exit 1; }
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-git archive HEAD game/{audio,img,src,vendor,manifest.json,style.css,index.html} | tar -x -C "$tmp"
+git archive HEAD game/{audio,img,models,src,vendor,manifest.json,style.css,index.html} | tar -x -C "$tmp"
 python3 - "$tmp/game" "$id" <<'P'
 import base64, hashlib, json, pathlib, re, sys
 d = pathlib.Path(sys.argv[1]); s = (d / "index.html").read_text(); (d / "index.html").unlink()

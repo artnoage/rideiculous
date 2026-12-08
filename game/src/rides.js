@@ -1,4 +1,4 @@
-// The eight rides and their riders. Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
+// The nine rides and their riders. Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
 // st: {v: 0..1.4 speed, steer: -1..1, phase: gait phase, air, spin, boost, mood}
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -69,6 +69,8 @@ const hats = {
   jockey: (h) => { h.add(blob([ell([0, .42, -.01], [.35, .28, .34], (x, y, z) => pt('#ff4f9a', '#fff', .09 - abs(x), .03)), ell([0, .42, .34], [.21, .03, .17], '#fff', { k: .03 })], .03)); },
   shower: (h) => { const pr = [ell([0, .46, -.04], [.36, .25, .34], '#ff9ec7')]; for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2; pr.push(sph([cos(a) * .33, .4 - sin(a) * .05, sin(a) * .31 - .03], .06, '#ffd3e6', { k: .03 })); } h.add(blob(pr, .03)); },
   helmet: (h) => { h.add(blob([ell([0, .4, -.04], [.37, .33, .35], (x, y) => pt('#1aa6b7', '#fff', .07 - abs(x), .03), { k: .02 }), box([0, .27, .3], [.2, .15, .2], .06, '#1aa6b7', { cut: true, k: .03 })], .03)); },
+  paper: (h) => { const o = [], n = 9; for (let i = 0; i <= n * 2; i++) o.push(i % 2 ? .3 : .15); const q = new THREE.CylinderGeometry(.27, .25, 1, n * 2, 1, true), a = q.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, a.getY(i) > 0 ? o[i % (n * 2 + 1)] : 0); q.computeVertexNormals(); const m = mesh(q, std('#ffc53d', .45, { metalness: .3 }), h, 0, .56, -.04); m.rotation.set(-.08, 0, .12);
+    h.add(blob([ell([0, .26, -.13], [.3, .22, .22], '#7a4220')], .03), blob(mirror((s) => [sph([s * .34, .4, -.08], .07, '#35b4f2'), cap([s * .4, .38, -.08], [s * .56, .26, -.06], .1, .11, '#7a4220', { k: .02 }), cap([s * .56, .26, -.06], [s * .6, .06, -.02], .11, .035, '#7a4220', { k: .05 })]), .028)); mesh(new THREE.BoxGeometry(.045, .04, .02), M.tooth, h, .03, .1, .285); },
   captain: (h) => { h.add(blob([ell([0, .6, -.02], [.4, .12, .38], '#fbfbf7'), ell([0, .51, 0], [.325, .09, .31], '#16305c', { k: .02 }), ell([0, .46, .3], [.2, .03, .14], '#101820', { k: .02 })], .028)); const a = mesh(SG, M.gold, h, 0, .53, .315); a.scale.set(.055, .055, .03); },
 };
 
@@ -247,6 +249,42 @@ R.trolley = () => {
   } };
 };
 
+// Kevin, a donkey: ice-cream cone on elastic, wool mane, cardboard wings
+R.unicorn = () => {
+  const g = G(), b = G(g, 0, .9, 0), F = '#8f8a9c', C = '#efe4d6', RB = ['#ff4d5e', '#ff9a2e', '#ffd93b', '#54cf5a', '#35b4f2', '#a86bf0'];
+  const coat = (x, y, z) => pt(F, C, -.14 - y, .12);
+  b.add(blob([ell([0, -.02, 0], [.35, .35, .58], coat), sph([0, .02, .36], .3, coat, { k: .14 }), sph([0, .03, -.36], .33, coat, { k: .14 }), cap([0, .12, .42], [0, .5, .68], .22, .165, F, { k: .16 })], .042));
+  const hd = G(b, 0, .6, .74); hd.add(blob([ell([0, .05, 0], [.22, .22, .23], F), cap([0, 0, .12], [0, -.14, .42], .17, .15, (x, y, z) => pt(F, C, z - .25, .06), { k: .09 }), ...mirror((s) => [ell([s * .07, -.1, .57], [.026, .034, .02], '#5d4a52', { k: .01 })]), ell([0, -.22, .5], [.1, .016, .05], '#5d4a52', { k: .01 })], .03));
+  const ears = [-1, 1].map((s) => { const e = G(hd, s * .14, .2, -.06); e.add(blob([ell([s * .04, .24, 0], [.085, .27, .05], F), ell([s * .04, .23, .035], [.05, .2, .03], '#f0a9b4', { k: .01 })], .026)); return e; });
+  [-1, 1].forEach((s) => eye(hd, s * .135, .1, .155, .088, [s * .35, -.15, 1], '#77728a'));
+  // the horn
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#e9a64f'; x.fillRect(0, 0, 64, 64); x.strokeStyle = '#a9642a'; x.lineWidth = 7; for (const [p, q] of [[0, 64], [64, 0]]) { x.beginPath(); x.moveTo(p, 0); x.lineTo(q, 64); x.stroke(); } const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 4);
+  const horn = G(hd, 0, .25, .1); horn.rotation.set(.42, 0, -.1); mesh(new THREE.ConeGeometry(.115, .52, 20), new THREE.MeshStandardMaterial({ map: tx, roughness: .7 }), horn, 0, .31, 0);
+  horn.add(blob([ell([0, .03, 0], [.15, .075, .145], '#ff9cc4'), cap([.05, .02, .1], [.06, -.1, .16], .04, .032, '#ff9cc4', { k: .03 }), cap([-.06, .02, .1], [-.07, -.05, .14], .036, .03, '#ff9cc4', { k: .03 })], .022));
+  const el = mesh(new THREE.TorusGeometry(.232, .011, 6, 32), std('#fff', .6), hd, 0, .03, .07); el.scale.y = 1.12; el.rotation.x = -.12;
+  // wool mane and tail
+  const mn = []; for (let i = 0; i < 12; i++) { const k = i / 11; mn.push(sph([(i % 2 ? .06 : -.06), .86 - k * .62, .6 - k * .4], .105, RB[i >> 1], { k: .012 })); } mn.push(sph([.05, .9, .74], .085, RB[0], { k: .012 }), sph([-.05, .92, .7], .085, RB[5], { k: .012 })); b.add(blob(mn, .03));
+  const tl = G(b, 0, .16, -.64); tl.add(blob([cap([0, 0, 0], [0, -.06, -.2], .045, .04, F), ...RB.map((q, i) => { const a = i / 6 * PI * 2; return cap([cos(a) * .04, -.07, -.21 + sin(a) * .04], [cos(a) * .12, -.56, -.36 + sin(a) * .1], .06, .035, q, { k: .01 }); })], .03));
+  // the wings: a removals box
+  const c2 = document.createElement('canvas'); c2.width = c2.height = 128; const y = c2.getContext('2d'); y.fillStyle = '#cf9d62'; y.fillRect(0, 0, 128, 128); y.fillStyle = '#bd8a50'; for (let i = 0; i < 128; i += 8) y.fillRect(i, 0, 2, 128); y.fillStyle = '#7a3f1f'; for (const q of [34, 78]) { y.fillRect(q, 52, 12, 42); y.beginPath(); y.moveTo(q - 10, 54); y.lineTo(q + 6, 28); y.lineTo(q + 22, 54); y.fill(); } y.fillRect(22, 100, 84, 7); const t2 = new THREE.CanvasTexture(c2); t2.colorSpace = THREE.SRGBColorSpace; t2.wrapS = t2.wrapT = THREE.RepeatWrapping; t2.repeat.set(1.45, 1.45); t2.offset.set(.02, .02);
+  const sh = new THREE.Shape(); [[0, 0], [.12, .42], [.34, .66], [.74, .74], [.68, .56], [.8, .5], [.66, .36], [.72, .24], [.52, .16], [.5, .02], [.28, .02], [.2, -.08]].forEach((q, i) => (i ? sh.lineTo(...q) : sh.moveTo(...q)));
+  const wg = new THREE.ExtrudeGeometry(sh, { depth: .035, bevelEnabled: false }), card = new THREE.MeshStandardMaterial({ map: t2, roughness: .9, side: THREE.DoubleSide });
+  const wings = [-1, 1].map((s) => { const w = G(b, s * .3, .16, .2), m = mesh(wg, card, w); m.rotation.y = PI / 2; const t = mesh(new THREE.BoxGeometry(.05, .1, .3), std('#dfe6ea', .25), w, 0, .04, -.1); t.rotation.x = .3; return w; });
+  const legs = [[1, .34], [-1, .34], [1, -.34], [-1, -.34]].map(([s, z]) => leg2(b, s * .19, .88, z, { split: .46, r: [.14, .09, .08], col: F, col2: C, foot: (q) => [cap([0, q + .12, 0], [0, q + .05, .02], .095, .115, '#ff7ab8', { k: .02 })] }));
+  b.add(blob([ell([0, .33, -.1], [.27, .07, .28], '#7c4dff')], .04));
+  const r = rider(b, 0, .43, -.16, { top: '#ff6fb5', sleeve: '#ffd3e8', bare: true, leg: '#ffa9d4', dress: true, skin: '#f7cfae', hair: '#7a4220', hat: hats.paper }); r.g.scale.setScalar(.8);
+  r.b.add(blob(mirror((s) => [cap([s * .2, .02, .26], [s * .36, -.2, .36], .08, .07, '#fff', { k: .02 }), ell([s * .38, -.28, .42], [.085, .07, .14], '#e8452f', { k: .02 })]), .03));
+  const wd = G(r.arms[1], -.03, -.12, .44), st5 = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 + PI / 2, q = i % 2 ? .07 : .16; st5[i ? 'lineTo' : 'moveTo'](cos(a) * q, sin(a) * q); } pole([0, -.1, 0], [.34, .3, .12], .016, M.white, wd); mesh(new THREE.ExtrudeGeometry(st5, { depth: .03, bevelSize: .015, bevelThickness: .015, bevelSegments: 2 }), M.gold, wd, .4, .4, .12);
+  const sc = r.g.scale.x, an = r.anim;
+  return { g, tall: 2.7, anim(t, dt, st) {
+    const p = st.phase, v = min(1, st.v); b.position.y = .9 + sin(p) * .08 * v; b.rotation.x = cos(p) * .09 * v; b.rotation.z = -st.steer * .12; hd.rotation.x = .06 - sin(p) * .13 * v; hd.rotation.y = -st.steer * .3; horn.rotation.z = -.1 + sin(p * 2) * .09 * v; tl.rotation.x = .5 * v + sin(p) * .15; tl.rotation.z = sin(t * 3) * .25;
+    ears.forEach((e, i) => { const s = i ? -1 : 1; e.rotation.z = s * (.3 + sin(p + i) * .16 * v + (st.spin ? .7 : 0)); e.rotation.x = -.5 * v + sin(p * 2 + i) * .14 * v; });
+    wings.forEach((w, i) => { const s = i ? -1 : 1; w.rotation.z = s * (st.air || st.boost ? .9 + sin(t * 26) * .55 : .42 + sin(p) * .1 * v); });
+    const off = [0, .6, PI + .2, PI + .8]; legs.forEach((l, i) => { const a = p + off[i]; l.a.rotation.x = sin(a) * .75 * v; l.b.rotation.x = max(0, cos(a)) * 1.1 * v; });
+    an(t, st); r.g.scale.y *= sc;
+  } };
+};
+
 // speed, accel, handling, weight: 1..5
 export const RIDES = [
   { id: 'croc', name: 'Snappy', who: 'and Dr. Dora Dundas', line: 'Has eaten three sat-navs. Still lost.', s: [4, 2, 3, 5], step: 'slap', gait: 11 },
@@ -257,6 +295,7 @@ export const RIDES = [
   { id: 'snail', name: 'Escargo Express', who: 'Nikos from deliveries', line: 'Same-day shipping, finally.', s: [5, 1, 3, 4], step: 'rocket', gait: 9 },
   { id: 'octopus', name: 'Eight-Wheel Drive', who: 'Captain Barba Yannis', line: 'Eight legs, no licence.', s: [2, 4, 5, 3], step: 'slap', gait: 10 },
   { id: 'trolley', name: 'Goat in Aisle 5', who: 'Goat', line: 'One wheel goes its own way. So does Goat.', s: [3, 5, 3, 2], step: 'rattle', gait: 10 },
+  { id: 'unicorn', name: 'Definitely a Unicorn', who: 'Zoe, six, and Kevin', line: 'Please do not lick the horn.', s: [3, 4, 4, 2], step: 'hoof', gait: 13 },
 ];
 export const buildRide = (id) => R[id]();
 export { M, mesh, G as group, eye, std, SG, pole, lathe };

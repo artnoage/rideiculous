@@ -7,7 +7,7 @@ const H = 2.5, arc = (cx, cy, rx, ry, a, b, n = 9) => Array.from({ length: n + 1
 // strokes as polylines, [width, ...strokes]
 const ABC = { R: [1.45, [[0, 0], [0, H]], [[0, H], [.6, H], ...arc(.6, 1.88, .62, .62, 90, -90), [0, 1.26]], [[.55, 1.26], [1.35, 0]]], I: [0, [[0, 0], [0, H]]], D: [1.4, [[0, 0], [0, H]], [[0, H], [.4, H], ...arc(.4, H / 2, 1, H / 2, 90, -90, 12), [0, 0]]], E: [1.2, [[1.2, H], [0, H], [0, 0], [1.2, 0]], [[0, H / 2], [.95, H / 2]]], C: [1.4, arc(.85, H / 2, .88, H / 2, 48, 312, 14)], U: [1.4, [[0, H], ...arc(.7, .72, .7, .72, 180, 360, 10), [1.4, H]]], L: [1.15, [[0, H], [0, 0], [1.15, 0]]], O: [1.6, arc(.8, H / 2, .82, H / 2, 0, 360, 18)], S: [1.3, [...arc(.66, 1.87, .62, .63, 35, 270, 10), ...arc(.66, .63, .66, .63, 90, -145, 10)]] };
 const INK = ['#ffc21a', '#ffc21a', '#ffc21a', '#ffc21a', '#f2402c', '#f4ead8', '#0fb2dc', '#ff6fa8', '#57c443', '#ff7a12', '#f4ead8'];
-const SPOT = { carriage: [-9.3, -2.2, .75], kilim: [-2.9, -2.2, .7, 1.1], octopus: [3.5, -2.2, -.35], snail: [9.4, -2, -.85], croc: [-5.9, 1, .65], ostrich: [-.9, 1, .75], tub: [2.2, 1.2, -.5], trolley: [6.4, 1, -.75] };
+const SPOT = { carriage: [-9.3, -2.2, .75], kilim: [-1.7, -2.2, .7, 2.1], octopus: [3.5, -2.2, -.35], snail: [9.4, -2, -.85], croc: [-6.6, 1, .65], unicorn: [-3.3, 1.3, .6], ostrich: [-.2, 1, .75], tub: [2.7, 1.2, -.5], trolley: [6.5, 1, -.75] };
 
 export function makeOpening({ stand, rides, env }) {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 200), geo = {}, letters = [], cast = rides.map((r, i) => ({ r, m: stand[r.id], at: SPOT[r.id], go: .25 + i * .16, hop: 0, st: { v: 1, steer: 0, phase: i, air: 0, spin: 0, boost: 0, mood: 0 } })); let t0 = 0, next = 9;
