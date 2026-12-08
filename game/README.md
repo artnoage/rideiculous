@@ -1,13 +1,13 @@
 # Rideiculous
-A kart racer without karts. Nine silly rides, six courses, twenty-four power-ups (two belong to each course), one or two players (split screen). Every course has its own thing to break open, from amphorae to piñatas. Two courses also exist as paintings, outside the Grand Prix: Starry Cheese (the moon as a Van Gogh) and Sushi No. 8 (the sushi bar as a Kandinsky, moving to the song).
+A kart racer without karts. Nine silly rides, six courses, twenty-four power-ups (two belong to each course), one or two players (split screen). Rows of red attacks and blue helps alternate along the road, and you can carry one of each. Every course has its own thing to break open, from amphorae to piñatas. Two courses also exist as paintings, outside the Grand Prix: Starry Cheese (the moon as a Van Gogh) and Sushi No. 8 (the sushi bar as a Kandinsky, moving to the song).
 
 Play it at https://metaskepsis.com/rideiculous/ , or run `./play.sh` and open http://127.0.0.1:8871/ . No build step and no internet needed.
 
-**Gamepad:** A or RT go, B or LT brake, RB hop and drift, X or LB item, Start pause.
-**Phone or tablet (one player, held sideways):** slide the left thumb to steer; Drift, Brake and the item are buttons on the right; the ride accelerates by itself. Phones get lighter graphics (`src/quality.js`; `?low=1` or `?low=0` forces it).
-**Keyboard, one player:** arrows or WASD, Space drift, E item, Esc pause, M mute.
+**Gamepad:** A or RT go, B or LT brake, RB hop and drift, X attack, Y or LB help, Start pause.
+**Phone or tablet (one player, held sideways):** slide the left thumb to steer; Drift, Brake and the two power-ups are buttons on the right; the ride accelerates by itself. Phones get lighter graphics (`src/quality.js`; `?low=1` or `?low=0` forces it).
+**Keyboard, one player:** arrows or WASD, Space drift, E attack, Q help, Esc pause, M mute.
 **Rear-view mirror:** top right, one for each player.
-**Keyboard, two players:** WASD + Space + E, and arrows + Right Shift + Enter. Any mix of gamepads and keyboard halves works.
+**Keyboard, two players:** WASD + Space + E and Q, and arrows + Right Shift + Enter and Backspace. Any mix of gamepads and keyboard halves works.
 
 ## Code
 - `src/levels.js` course data; `src/track.js` spline, height field, gaps; `src/kit.js` shared materials, roads, sky, crowd.

@@ -35,7 +35,11 @@ export function load(def) {
   for (let i = 0; i < N; i++) { const u = i / N, p = curve.getPointAt(u), t = curve.getTangentAt(u), l = Math.hypot(t.x, t.z); let j = 0; while (us[j + 1] <= u) j++; const f = (u - us[j]) / (us[j + 1] - us[j]), A = P[j], B = P[(j + 1) % P.length], m = (q) => A[q] + (B[q] - A[q]) * f; S.push({ x: p.x, y: p.y, z: p.z, tx: t.x / l, tz: t.z / l, nx: -t.z / l, nz: t.x / l, hw: m(3), sh: m(4), surf: A[5], open: A[6] === 'open', d: u * LEN, curv: 0, u }); }
   for (let i = 0; i < N; i++) { const a = at(i - 6), b = at(i + 6); S[i].curv = (a.tx * b.tz - a.tz * b.tx) / (12 * LEN / N); } // >0 turns right
   GAPS = []; GAPS = (def.gaps || []).map(([x, z, len, rise, ramp]) => { const a = locate(x, z).i; for (let i = 0; i <= ramp; i++) at(a - ramp + i).y += rise * (i / ramp) ** 1.6; return { a, b: a + len }; });
-  const D = ([x, z, l = 0]) => [locate(x, z).dist, l]; BOXROWS = def.boxes.map((p) => D(p)[0]); PADS = def.pads.map(D); CROSS = def.cross ? { ...def.cross, d: D(def.cross.at)[0] } : null;
+  const D = ([x, z, l = 0]) => [locate(x, z).dist, l]; PADS = def.pads.map(D);
+  // six rows of power-ups, evenly spread but never at a jump, an open edge or a boost pad
+  const d0 = D(def.rows)[0], clear = (d) => { const i = Math.round(d / LEN * N); for (let q = -12; q <= 14; q++) if (at(i + q).open) return false; return !GAPS.some((g) => [-N, 0, N].some((w) => i + w > g.a - 34 && i + w < g.b + 24)) && !PADS.some(([p]) => Math.abs((p - d + LEN * 1.5) % LEN - LEN / 2) < 9); };
+  BOXROWS = Array.from({ length: 6 }, (_, r) => { const d = d0 + r * LEN / 6; let o = 0; while (o < 90 && !clear(d + o)) o = o > 0 ? -o : 2 - o; return (d + o + LEN) % LEN; });
+  CROSS = def.cross ? { ...def.cross, d: D(def.cross.at)[0] } : null;
   // height field
   const [x0, z0, x1, z1, c] = def.field; HF = { x0, z0, nx: Math.ceil((x1 - x0) / c), nz: Math.ceil((z1 - z0) / c), c }; H = new Float32Array(HF.nx * HF.nz); ROADD = new Float32Array(H.length); if (!def.land) { H.fill(-400); ROADD.fill(99); return; }
   const K = []; for (let i = 0; i < N; i += 6) K.push(S[i]); const inside = (x, z) => { let q = false; for (let i = 0, j = K.length - 1; i < K.length; j = i++) { const a = K[i], b = K[j]; if ((a.z > z) !== (b.z > z) && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) q = !q; } return q; };

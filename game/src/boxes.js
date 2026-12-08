@@ -1,6 +1,7 @@
 // What you break to get a power-up: each course has its own. make() returns a group; its parts are shared by every copy.
 import * as THREE from 'three';
 import { mesh, group, M } from './rides.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ell, sph, cap, box, blob, rgb } from './sdf.js';
 
 const { sin, cos, floor, PI, hypot } = Math;
@@ -33,3 +34,8 @@ export const BOXES = {
   compo: { name: 'composition', snd: 'squeak', cols: ['#f2c21a', '#d9352c', '#2458b8', '#15131c', '#f29ab8'], make() {
     const g = group(), b = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, emissive: c, emissiveIntensity: .25 }), disc = (r, c, z) => { const m = mesh(new THREE.CylinderGeometry(r, r, .06 + z * 2, 36), b(c), g, 0, .78, 0); m.rotation.x = PI / 2; }; [[.56, '#15131c'], [.5, '#f2c21a'], [.36, '#d9352c'], [.22, '#2458b8'], [.1, '#fff6dc']].forEach(([r, c], i) => disc(r, c, i * .022)); const q = mesh(new THREE.CylinderGeometry(.02, .02, 2, 6), b('#15131c'), g, 0, .8, .02); q.rotation.z = .7; const t = mesh(new THREE.ConeGeometry(.24, .5, 3), b('#58b0a8'), g, -.48, .25, .05); t.rotation.z = .2; mesh(new THREE.SphereGeometry(.15, 16, 12), b('#f29ab8'), g, .55, 1.35, 0); return g; } },
 };
+
+// what is inside: a red spiky star over an attack, a blue shield over a help, and a ring of the same colour on the road
+export const TINT = ['#ff2a20', '#2f9bff']; const signs = []; export const sign3 = (ty) => { if (!signs[ty]) { const s = new THREE.Shape(); if (ty) { s.moveTo(0, -.5); s.bezierCurveTo(.32, -.32, .42, -.05, .42, .36); s.quadraticCurveTo(.2, .36, 0, .5); s.quadraticCurveTo(-.2, .36, -.42, .36); s.bezierCurveTo(-.42, -.05, -.32, -.32, 0, -.5); } else for (let i = 0; i <= 16; i++) { const a = i / 16 * PI * 2, r = i % 2 ? .25 : .55; s[i ? 'lineTo' : 'moveTo'](sin(a) * r, cos(a) * r); }
+  const C = new THREE.Color(), paint = (g, c) => { C.set(c); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => [C.r, C.g, C.b]).flat(), 3)); return g; }, cut = (depth, bevel, c) => { const g = new THREE.ExtrudeGeometry(s, { depth, bevelSize: bevel, bevelThickness: .02, bevelSegments: 1 }); g.translate(0, 0, -depth / 2); g.scale(1.25, 1.25, 1.25); g.translate(0, 2.45, 0); return paint(g, c); }, r = new THREE.TorusGeometry(.95, .085, 6, 32).toNonIndexed(); r.rotateX(PI / 2); r.translate(0, -.12, 0);
+  signs[ty] = [mergeGeometries([cut(.2, .02, TINT[ty]), cut(.08, .13, '#ffffff'), paint(r, TINT[ty])]), new THREE.MeshBasicMaterial({ vertexColors: true })]; } return new THREE.Mesh(...signs[ty]); };
