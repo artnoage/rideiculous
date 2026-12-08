@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rideiculous</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
+<body>
+<canvas id="c"></canvas>
+<div id="views"></div><div id="flash"></div>
+<section id="title" class="scr" hidden><h1><span>RIDE</span><span>ICULOUS</span></h1><p>No cars. No licences. No dignity.</p><div class="row"><button id="one">One player</button><button id="two">Two players</button></div><small>Gamepad or keyboard · M mutes</small></section>
+<section id="pick" class="scr" hidden><div id="pcs"></div><div id="grid"></div><button id="back1" class="alt">Back</button></section>
+<section id="course" class="scr" hidden><h2>Where to?</h2><div id="cs"></div><div class="opts"><span id="lv" class="seg"></span><span id="sp" class="seg"></span><button id="back2" class="alt">Back</button></div></section>
+<section id="hud" hidden><canvas id="map" width="240" height="190"></canvas><div id="rank"></div><div id="time"></div></section>
+<div id="sub"><img alt=""><span></span></div>
+<section id="end" class="scr" hidden><div class="card"><h2 id="eh"></h2><ol id="el"></ol><div class="row"><button id="again">Race again</button><button id="other" class="alt">Other course</button></div></div></section>
+<section id="pause" class="scr" hidden><div class="card"><h2>Paused</h2><p id="pwhy"></p><div class="row"><button id="res">Continue</button><button id="quit" class="alt">Quit race</button></div></div></section>
+<div id="load"><b id="lh">RIDEICULOUS</b><span id="ls">Feeding the crocodile…</span></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

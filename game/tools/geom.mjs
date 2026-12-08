@@ -1,0 +1,5 @@
+// node tools/geom.mjs: sanity numbers for every course
+import { registerHooks } from 'node:module'; const V = new URL('../vendor/three/three.module.js', import.meta.url).href; registerHooks({ resolve: (s, c, n) => (s === 'three' ? { url: V, shortCircuit: true } : n(s, c)) });
+const T = await import('../src/track.js'), { LEVELS } = await import('../src/levels.js');
+for (const l of LEVELS) { const t = performance.now(); T.load(l); let close = 1e9, ci = 0; for (let i = 0; i < T.N; i += 3) for (let j = i + 60; j < T.N - 60 + i && j < T.N; j += 3) { const a = T.S[i], b = T.S[j], d = Math.hypot(a.x - b.x, a.z - b.z); if (Math.abs(a.y - b.y) < 9 && d < close) { close = d; ci = [i, j]; } } let sl = 0; T.S.forEach((s, i) => { sl = Math.max(sl, Math.abs(T.at(i + 1).y - s.y)); });
+  console.log(l.id, 'len', T.LEN.toFixed(0), 'ms', Math.round(performance.now() - t), 'minRadius', (1 / Math.max(...T.S.map((s) => Math.abs(s.curv)))).toFixed(1), 'closest', close.toFixed(0), ci.join(), 'maxslope', sl.toFixed(2), 'gaps', JSON.stringify(T.GAPS.map((g) => [g.a, T.at(g.a).y.toFixed(1), g.b, T.at(g.b).y.toFixed(1)]))); }
