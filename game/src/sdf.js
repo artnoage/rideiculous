@@ -1,4 +1,5 @@
 // Models made from code: smooth-blended distance fields, meshed once at load (surface nets).
+import { LOW } from './quality.js';
 import * as THREE from 'three';
 
 const tmpC = new THREE.Color();
@@ -69,7 +70,8 @@ function evalField(prims, x, y, z, wantCol) {
   return d;
 }
 
-export function meshField(prims, cell = 0.05) {
+export function meshField(prims, cell = 0.05, low = 1.75) {
+  if (LOW) cell *= low;
   const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
   for (const p of prims) if (!p.cut) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p.lo[i]); hi[i] = Math.max(hi[i], p.hi[i]); }
   for (let i = 0; i < 3; i++) { lo[i] -= cell * 2.5; hi[i] += cell * 2.5; }
@@ -128,5 +130,5 @@ function evalFieldD(p, x, y, z) { keep[0] = C[0]; keep[1] = C[1]; keep[2] = C[2]
 
 // vinyl-toy material shared by every creature
 export const toy = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.8 });
-export function blob(prims, cell, mat = toy) { const m = new THREE.Mesh(meshField(prims, cell), mat); m.castShadow = true; m.receiveShadow = true; return m; }
+export function blob(prims, cell, mat = toy) { const m = new THREE.Mesh(meshField(prims, cell, 1.4), mat); m.castShadow = true; m.receiveShadow = true; return m; }
 export const mirror = (f) => [...f(-1), ...f(1)];

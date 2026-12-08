@@ -5,6 +5,6 @@
 import * as THREE from 'three'; const W = await import('./src/world.js'), T = await import('./src/track.js'), t0 = performance.now(), Q = new URLSearchParams(location.search);
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
 const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .25, 2400); await W.loadWorld(s, Q.get('l') || 'island'); console.log('built in', Math.round(performance.now() - t0), 'ms');
-window.cam = (a, b) => { c.position.set(...a); c.lookAt(...b); }; window.roadI = (i) => { const p = T.at(i), q = T.at(i + 22); c.position.set(p.x, p.y + 3.4, p.z); c.lookAt(q.x, q.y + 1.2, q.z); }; window.road = (x, z) => roadI(T.locate(x, z).i); window.info = () => ({ tris: r.info.render.triangles, calls: r.info.render.calls }); roadI(T.N - 20);
+window.cam = (a, b) => { c.position.set(...a); c.lookAt(...b); }; window.roadI = (i) => { const p = T.at(i), q = T.at(i + 22); c.position.set(p.x, p.y + 3.4, p.z); c.lookAt(q.x, q.y + 1.2, q.z); }; window.road = (x, z) => roadI(T.locate(x, z).i); window.SC = s; window.info = () => ({ tris: r.info.render.triangles, calls: r.info.render.calls }); roadI(T.N - 20);
 const f = new THREE.Vector3(); r.setAnimationLoop((n) => { c.getWorldDirection(f).multiplyScalar(40).add(c.position); W.tickWorld(n / 1000); W.focusWorld(c.position, f); r.render(s, c); window.READY = 1; });
 </script>

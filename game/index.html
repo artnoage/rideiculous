@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rideiculous</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Rideiculous</title><link rel="icon" href="data:,"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1557b8"><link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script></head>
 <body>
 <canvas id="c"></canvas>
@@ -8,9 +8,11 @@
 <section id="pick" class="scr" hidden><div id="pcs"></div><div id="grid"></div><button id="back1" class="alt">Back</button></section>
 <section id="course" class="scr" hidden><h2>Where to?</h2><div id="cs"></div><div class="opts"><span id="lv" class="seg"></span><span id="sp" class="seg"></span><button id="back2" class="alt">Back</button></div></section>
 <section id="hud" hidden><canvas id="map" width="240" height="190"></canvas><div id="rank"></div><div id="time"></div></section>
+<div id="tc" hidden><div id="tsteer"></div><div id="tring"><i></i></div><button id="tbrake" tabindex="-1">Brake</button><button id="tdrift" tabindex="-1">Drift</button><button id="tpause" tabindex="-1" aria-label="Pause">II</button></div>
 <div id="sub"><img alt=""><span></span></div>
 <section id="end" class="scr" hidden><div class="card"><h2 id="eh"></h2><ol id="el"></ol><div class="row"><button id="again">Race again</button><button id="other" class="alt">Other course</button></div></div></section>
 <section id="pause" class="scr" hidden><div class="card"><h2>Paused</h2><p id="pwhy"></p><div class="row"><button id="res">Continue</button><button id="quit" class="alt">Quit race</button></div></div></section>
+<div id="turn"><b>Turn your phone sideways</b><span>Tap here for full screen</span></div>
 <div id="load"><b id="lh">RIDEICULOUS</b><span id="ls">Feeding the crocodile…</span></div>
 <script type="module" src="src/main.js"></script>
 </body></html>
