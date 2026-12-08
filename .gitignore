@@ -6,3 +6,5 @@ communication.md
 *.blend
 *.blend1
 shots/
+# Gemini's prototype (3D model files): kept on this PC, branch local-with-prototypes
+prototypes/
