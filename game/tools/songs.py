@@ -90,67 +90,61 @@ die Kuh macht immer, was sie will!
 
 [outro - yodel]
 """)
-song("kitchen", "You Look Thin", "en", 160, "A minor", 120, "English comic swing tarantella, mandolin, clarinet, accordion, walking double bass, brushed drums, pots and pans percussion, bossy funny older woman lead vocal, clear lead vocal, male choir answering, frantic kitchen comedy, polished mix, 160 bpm", """
-[intro - clarinet]
+song("canyon", "El burro de papel", "es", 150, "A major", 120, "Spanish-language comic mariachi ska song, blazing trumpets, violins, vihuela, guitarron, galloping drums, dramatic male lead vocal, clear lead vocal, laughing grito shouts, fiesta choir in the chorus, hilarious and fast, bright polished mix, 150 bpm", """
+[intro - trumpets]
 
 [verse]
-I only came to say hello, I only had a minute,
-she put a plate in front of me with half a mountain in it.
-I said, I ate at home today. She clutched her heart and cried:
-The neighbour's boy ate seven plates, and only nearly died!
+Soy un burro de papel, me colgaron de un nopal,
+con la panza de caramelos y sonrisa de cristal.
+Viene un niño con un palo, viene un toro por detrás,
+¡ay, mamita, yo me bajo, yo no quiero fiesta más!
 
 [chorus]
-Eat! Eat! You look thin!
-Open the door and the food comes in!
-Moussaka, pastitsio, one more pie,
-nobody leaves here hungry, don't even try!
+¡Corre, burro, corre, corre, que te pegan otra vez!
+¡Corre, burro, corre, corre, con las patas al revés!
+Si te rompen la barriga, caramelos lloverán,
+¡ay, ay, ay, burrito mío, cuántos golpes te darán!
 
 [verse]
-I ran across the tablecloth, I hid behind the bread,
-she found me with a wooden spoon and filled my plate instead.
-I'm rolling down the kitchen floor, I cannot find the brake,
-and somewhere in the distance I can hear her cutting cake!
+Un cocodrilo con sombrero me ha pedido un buen mezcal,
+y una cabra en un carrito va cantando muy formal.
+Un luchador enmascarado en un cactus se sentó,
+y cantó tan alto y claro que hasta el toro le aplaudió.
 
 [chorus]
-Eat! Eat! You look thin!
-Open the door and the food comes in!
-Moussaka, pastitsio, one more pie,
-nobody leaves here hungry, don't even try!
+¡Corre, burro, corre, corre, que te pegan otra vez!
+¡Corre, burro, corre, corre, con las patas al revés!
+Si te rompen la barriga, caramelos lloverán,
+¡ay, ay, ay, burrito mío, cuántos golpes te darán!
 
-[outro]
+[outro - trumpets]
 """)
-song("olympus", "Disco Zeus", "en", 124, "E minor", 130, "English comic seventies disco funk song, four on the floor live drums, slap bass, wah guitar, string section, electric bouzouki solo, deep dramatic male lead vocal, clear lead vocal, glamorous female backing choir, glitter ball, over the top and funny, polished mix, 124 bpm", """
+song("moon", "Moon Cheese Boogie", "en", 124, "E minor", 125, "English comic seventies space disco funk song, four on the floor live drums, slap bass, wah guitar, string section, squelchy analog synthesizer, theremin, deep smooth male lead vocal, clear lead vocal, glamorous female backing choir, over the top and funny, polished mix, 124 bpm", """
 [intro - strings, bass]
 
 [verse]
-Up on the mountain, a quarter past nine,
-Dionysus is spilling the wine.
-Hera is dancing, she's stealing the show,
-then thunder rolls in with a golden afro!
+One small step for a goat on wheels,
+one giant leap for dairy meals!
+They told us the moon was a lump of grey stone,
+I took one bite, and I'm not going home!
 
 [chorus]
-Disco Zeus! He's on the loose!
-Lightning in his platform shoes!
-Disco Zeus! No excuse!
-Shake your toga, shake it loose!
+Moon cheese boogie! Get on down!
+Slice of the party, best in town!
+Moon cheese boogie! Shake that brie!
+There's no gravity, so dance with me!
 
 [verse]
-Hermes delivered the pizza too late,
-Atlas is juggling the world on a plate.
-Poseidon is making the dance floor all wet,
-Apollo's the DJ, the sun hasn't set!
+The mice have a spaceship, the mice have a band,
+they're running the finest fondue in the land.
+The aliens landed at quarter past three,
+they asked for our leader, we gave them some tea!
 
 [chorus]
-Disco Zeus! He's on the loose!
-Lightning in his platform shoes!
-Disco Zeus! No excuse!
-Shake your toga, shake it loose!
-
-[bridge - electric bouzouki solo]
-
-[chorus]
-Disco Zeus! He's on the loose!
-Lightning in his platform shoes!
+Moon cheese boogie! Get on down!
+Slice of the party, best in town!
+Moon cheese boogie! Shake that brie!
+There's no gravity, so dance with me!
 
 [outro]
 """)
@@ -169,4 +163,62 @@ There's nobody behind me, so look at the space!
 
 [outro - choir]
 """, 4)
+song("sushi", "わさび特急", "ja", 156, "B minor", 115, "Japanese-language comic festival pop song, shamisen, taiko drums, shinobue flute, funky bass, bright brass, energetic female lead vocal, clear lead vocal, shouting matsuri choir answers, silly sushi bar party, very fast and catchy, polished mix, 156 bpm", """
+[intro - shamisen, taiko]
+
+[verse]
+まわる まわる おさらが まわる
+えびの うえには ねこが のる
+たいしょう ブレーキ どこですか
+そんなの うちには ありません
+
+[chorus]
+わさび わさび わさび とっきゅう
+はなが ツーンで なみだが ぴゅう
+わさび わさび とまらない
+おちゃを ください もう いっぱい
+
+[verse]
+ワニも ならんで まっている
+タコは なんだか おちつかない
+まねきねこさん てを ふって
+おかんじょうは あちらです
+
+[chorus]
+わさび わさび わさび とっきゅう
+はなが ツーンで なみだが ぴゅう
+わさび わさび とまらない
+おちゃを ください もう いっぱい
+
+[outro - taiko]
+""", 6)
+song("jungle", "No Parking", "en", 164, "E major", 115, "English comic fifties rock and roll surf song, twangy tremolo guitar, honking saxophone, jungle tom drums, slap double bass, rowdy male lead vocal, clear lead vocal, doo-wop choir answering, dinosaur roars, hilarious and wild, polished mix, 164 bpm", """
+[intro - drums, saxophone]
+
+[verse]
+I parked my dinosaur at eight, I only bought some bread,
+now there's a ticket on his tail, a clamp upon his head!
+The warden has a tiny hat, the warden has big teeth,
+I had to talk to both his knees, 'cause I was underneath!
+
+[chorus]
+No parking! No parking! Not here, not there, not you!
+No parking! No parking! Since a million years BC or two!
+You can roar, you can stomp, you can cry and you can beg,
+but move that triceratops off my leg!
+
+[verse]
+There's a meteor above us, it's been circling since noon,
+it cannot find a parking space, it's going to the moon!
+The volcano took the last one and it's leaking on the floor,
+and somebody's old pterodactyl scratched my brand new door!
+
+[chorus]
+No parking! No parking! Not here, not there, not you!
+No parking! No parking! Since a million years BC or two!
+You can roar, you can stomp, you can cry and you can beg,
+but move that triceratops off my leg!
+
+[outro - saxophone]
+""")
 json.dump({"songs": S}, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
