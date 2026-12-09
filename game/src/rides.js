@@ -1,4 +1,4 @@
-// The nine rides and their riders. Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
+// The ten rides and their riders (nine race at a time). Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
 // st: {v: 0..1.4 speed, steer: -1..1, phase: gait phase, air, spin, boost, mood}
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -285,6 +285,24 @@ R.unicorn = () => {
   } };
 };
 
+// Tapsaki, a little girl's favourite teddy (made from a photo with Tripo, cut down in Blender), and the Tooth Fairy on his head
+let bear = null, teddy = null; const plush = () => bear ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('models/tapsaki.glb')).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .95; q.metalness = 0; q.color.setRGB(1.3, 1.27, 1.2); q.normalScale?.set(.45, .45); q.emissive.set('#4a4438'); q.emissiveIntensity = .5; return (teddy = m); }).catch(() => null);
+export const ridesReady = plush();
+R.tapsaki = () => {
+  const g = G(), hop = G(g), sz = G(hop), b = G(sz); sz.scale.setScalar(1.18); const add = (m) => { if (!m) return; const c = new THREE.Mesh(m.geometry, m.material); c.castShadow = true; c.receiveShadow = true; b.add(c); }; if (teddy) add(teddy); else plush().then(add);
+  const r = rider(b, .02, 1.5, -.04, { top: '#b58cf0', sleeve: '#e6d6ff', bare: true, leg: '#cdb2ff', dress: true, skin: '#9c6a4c', hair: '#e8e4f4', bun: true, hat: (h) => { const t = mesh(new THREE.TorusGeometry(.2, .025, 8, 24, PI), M.gold, h, 0, .55, .05); t.rotation.x = -.3; mesh(new THREE.BoxGeometry(.07, .08, .03), M.tooth, h, 0, .78, .08); } }); r.g.scale.setScalar(.62); r.g.rotation.x = .08;
+  const wm = new THREE.MeshPhysicalMaterial({ color: '#d9f2ff', roughness: .1, transparent: true, opacity: .55, iridescence: 1, iridescenceIOR: 1.6, side: THREE.DoubleSide, depthWrite: false }), wg = new THREE.CircleGeometry(.34, 24); wg.scale(1, .55, 1);
+  const wings = [-1, 1].flatMap((s) => [[.3, .12, .6], [.2, -.12, .9]].map(([y, d, k]) => { const w = G(r.g, s * .08, .45 + y * .4, -.24); const m = mesh(wg, wm, w, s * .32 * k, d, 0); m.scale.setScalar(k); m.rotation.z = s * (.5 - d); m.castShadow = false; w.rotation.y = s * -.5; return w; }));
+  const wd = G(r.arms[1], -.03, -.12, .44), st5 = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 + PI / 2, q = i % 2 ? .07 : .16; st5[i ? 'lineTo' : 'moveTo'](cos(a) * q, sin(a) * q); } pole([0, -.1, 0], [.3, .34, .1], .016, M.white, wd); mesh(new THREE.ExtrudeGeometry(st5, { depth: .03, bevelSize: .015, bevelThickness: .015, bevelSegments: 2 }), M.gold, wd, .36, .44, .1); mesh(new THREE.BoxGeometry(.07, .09, .05), M.tooth, wd, .36, .44, .16);
+  const sc = r.g.scale.x, an = r.anim;
+  return { g, tall: 2.6, anim(t, dt, st) {
+    const p = st.phase, v = min(1, st.v), u = abs(sin(p)), land = 1 - u;
+    hop.position.y = st.air ? 0 : u * .32 * v; b.scale.set(1 + land * .07 * v, 1 - land * .1 * v + u * .04 * v, 1 + land * .07 * v); b.rotation.z = sin(p) * .14 * v - st.steer * .16; b.rotation.x = .06 * v + (st.air ? -.2 : 0); b.rotation.y = sin(p) * .1 * v + (st.spin ? t * 14 : 0);
+    wings.forEach((w, i) => { const s = i < 2 ? -1 : 1; w.rotation.y = s * (-.5 + sin(t * (st.air || st.boost ? 34 : 18) + i) * .45); });
+    an(t, st); r.g.scale.y *= sc; r.g.position.y = 1.5 + land * .04 * v;
+  } };
+};
+
 // speed, accel, handling, weight: 1..5
 export const RIDES = [
   { id: 'croc', name: 'Snappy', who: 'and Dr. Dora Dundas', line: 'Has eaten three sat-navs. Still lost.', s: [4, 2, 3, 5], step: 'slap', gait: 11 },
@@ -296,6 +314,7 @@ export const RIDES = [
   { id: 'octopus', name: 'Eight-Wheel Drive', who: 'Captain Barba Yannis', line: 'Eight legs, no licence.', s: [2, 4, 5, 3], step: 'slap', gait: 10 },
   { id: 'trolley', name: 'Goat in Aisle 5', who: 'Goat', line: 'One wheel goes its own way. So does Goat.', s: [3, 5, 3, 2], step: 'rattle', gait: 10 },
   { id: 'unicorn', name: 'Definitely a Unicorn', who: 'Zoe, six, and Kevin', line: 'Please do not lick the horn.', s: [3, 4, 4, 2], step: 'hoof', gait: 13 },
+  { id: 'tapsaki', name: 'Tapsaki', who: 'and the Tooth Fairy', line: 'Paid in teeth. Gives no refunds.', s: [3, 4, 5, 1], step: 'tap', gait: 9 },
 ];
 export const buildRide = (id) => R[id]();
 export { M, mesh, G as group, eye, std, SG, pole, lathe };

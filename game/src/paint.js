@@ -22,10 +22,12 @@ export class ArtPass extends Pass {
   constructor() { super(); this.enabled = false; this.mode = 1; this.w = this.h = 4; const r = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }); this.a = r(); this.b = r(); this.q = new FullScreenQuad();
     this.ten = mat('varying vec2 u; uniform sampler2D tex; uniform vec2 px; float L(vec2 q){return dot(texture2D(tex,u+q*px).rgb,vec3(.3,.59,.11));} void main(){ float a=L(vec2(-1,-1)),b=L(vec2(0,-1)),c=L(vec2(1,-1)),d=L(vec2(-1,0)),e=L(vec2(1,0)),f=L(vec2(-1,1)),g=L(vec2(0,1)),h=L(vec2(1,1)); float x=(c+2.*e+h-a-2.*d-f)*.25,y=(f+2.*g+h-a-2.*b-c)*.25; gl_FragColor=vec4(x*x,y*y,x*y,1.); }', { tex: val(null), px: val(new THREE.Vector2()) });
     this.blur = mat('varying vec2 u; uniform sampler2D tex; uniform vec2 d; void main(){ vec4 s=vec4(0.); float W=0.; for(int i=-4;i<=4;i++){ float w=exp(-float(i*i)/7.); s+=texture2D(tex,u+d*float(i))*w; W+=w; } gl_FragColor=s/W; }', { tex: val(null), d: val(new THREE.Vector2()) });
-    const un = () => ({ tex: val(null), ori: val(this.a.texture), px: val(new THREE.Vector2()), t: val(0), cell: val(10), keep: val(.12) }); this.oil = mat(OIL, un()); this.ink = mat(INK, un()); }
+    this.un = () => ({ tex: val(null), ori: val(this.a.texture), px: val(new THREE.Vector2()), t: val(0), cell: val(10), keep: val(.12) }); this.oil = mat(OIL, this.un()); this.ink = mat(INK, this.un()); this.own = {}; }
+  // mode 3: a course's own repaint (same uniforms as OIL; `ori` holds the picture's edge directions). HASH is prepended.
+  custom(id, src) { this.cm = this.own[id] ||= mat(HASH + src, this.un()); }
   setSize(w, h) { this.w = w; this.h = h; const k = LOW ? 6 : 4; for (const r of [this.a, this.b]) r.setSize(Math.max(4, Math.ceil(w / k)), Math.max(4, Math.ceil(h / k))); }
   run(R, m, to) { R.setRenderTarget(to); this.q.material = m; this.q.render(R); }
-  render(R, write, read, dt) { const { oil, ink, ten, blur, a, b } = this, m = this.mode === 1 ? oil : ink, U = m.uniforms, s = read.texture;
-    if (this.mode === 1) { ten.uniforms.tex.value = s; ten.uniforms.px.value.set(1.5 / a.width, 1.5 / a.height).multiplyScalar(.6); this.run(R, ten, a); blur.uniforms.tex.value = a.texture; blur.uniforms.d.value.set(1 / a.width, 0); this.run(R, blur, b); blur.uniforms.tex.value = b.texture; blur.uniforms.d.value.set(0, 1 / a.height); this.run(R, blur, a); }
+  render(R, write, read, dt) { const { oil, ink, ten, blur, a, b } = this, m = this.mode === 1 ? oil : this.mode === 3 ? this.cm : ink, U = m.uniforms, s = read.texture;
+    if (this.mode !== 2) { ten.uniforms.tex.value = s; ten.uniforms.px.value.set(1.5 / a.width, 1.5 / a.height).multiplyScalar(.6); this.run(R, ten, a); blur.uniforms.tex.value = a.texture; blur.uniforms.d.value.set(1 / a.width, 0); this.run(R, blur, b); blur.uniforms.tex.value = b.texture; blur.uniforms.d.value.set(0, 1 / a.height); this.run(R, blur, a); }
     U.tex.value = s; U.px.value.set(1 / this.w, 1 / this.h); U.t.value = (performance.now() / 1000) % 1000; U.cell.value = Math.max(5, Math.sqrt(this.w * this.h) / 96); this.run(R, m, this.renderToScreen ? null : write); }
 }

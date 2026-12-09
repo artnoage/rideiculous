@@ -3,10 +3,11 @@ import * as THREE from 'three';
 import * as T from './track.js';
 import * as kit from './kit.js';
 import { levelById } from './levels.js';
+import { BOXES } from './boxes.js';
 
-let now = null; const BUILD = { island: () => import('./island.js'), alps: () => import('./alps.js'), canyon: () => import('./canyon.js'), sushi: () => import('./sushi.js'), jungle: () => import('./jungle.js'), moon: () => import('./moon.js'), starry: () => import('./starry.js'), compo: () => import('./compo.js') };
+let now = null; const BUILD = { island: () => import('./island.js'), alps: () => import('./alps.js'), canyon: () => import('./canyon.js'), sushi: () => import('./sushi.js'), jungle: () => import('./jungle.js'), moon: () => import('./moon.js'), starry: () => import('./starry.js'), compo: () => import('./compo.js'), chirico: () => import('./chirico.js'), frida: () => import('./frida.js'), klimt: () => import('./klimt.js'), rousseau: () => import('./rousseau.js') };
 export async function loadWorld(scene, id) {
-  const def = levelById(id), mod = await BUILD[def.id](); if (now) kit.dispose(now.w); T.load(def); scene.fog = null; const w = kit.begin(scene, 7); mod.build(scene); await Promise.race([Promise.all(w.wait), new Promise((r) => setTimeout(r, 6000))]); now = { w, def }; return now;
+  const def = levelById(id), mod = await BUILD[def.id](); if (now) kit.dispose(now.w); T.load(def); scene.fog = null; const w = kit.begin(scene, 7); mod.build(scene); await Promise.race([Promise.all(w.wait), new Promise((r) => setTimeout(r, 6000))]); BOXES[def.id] ||= mod.box || BOXES[def.base]; now = { w, def, mod }; return now;
 }
 const G = new THREE.Vector3();
 export function tickWorld(t) { kit.wind.value = t; for (const f of now.w.ticks) f(t); }

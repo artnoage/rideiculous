@@ -1,6 +1,6 @@
 // Devices: every gamepad by index, plus two keyboard halves and the touch screen. Each gives race controls and menu presses.
 const K = {}, Q = {}; export const keyHooks = [];
-addEventListener('keydown', (e) => { if (e.repeat) { if (/Arrow|Space|Enter|Backspace/.test(e.code)) e.preventDefault(); return; } K[e.code] = 1; Q[e.code] = 1; for (const f of keyHooks) f(e); });
+addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.repeat) { if (/Arrow|Space|Enter|Backspace/.test(e.code)) e.preventDefault(); return; } K[e.code] = 1; Q[e.code] = 1; for (const f of keyHooks) f(e); });
 addEventListener('keyup', (e) => { K[e.code] = 0; }); addEventListener('blur', () => { for (const k in K) K[k] = 0; });
 const KB = { wasd: { l: 'KeyA', r: 'KeyD', u: 'KeyW', d: 'KeyS', drift: ['Space', 'ShiftLeft'], use: ['KeyE'], help2: ['KeyQ'], cap: ['E', 'Q'], ok: ['Space'], no: ['KeyQ'], name: 'WASD keys', help: '<b>WASD</b> drive <b>Space</b> drift <b>E</b> attack <b>Q</b> help' }, arrows: { l: 'ArrowLeft', r: 'ArrowRight', u: 'ArrowUp', d: 'ArrowDown', drift: ['ShiftRight'], use: ['Enter'], help2: ['Backspace'], cap: ['Enter', '⌫'], ok: ['Enter'], no: ['Backspace'], name: 'Arrow keys', help: '<b>Arrows</b> drive <b>Right Shift</b> drift <b>Enter</b> attack <b>Backspace</b> help' } };
 const DIRS = ['l', 'r', 'u', 'd'], prev = new Map(), held = new Map(), zero = () => ({ steer: 0, gas: 0, drift: false, hop: false, use: false, help: false, aim: false, l: 0, r: 0, u: 0, d: 0, ok: 0, no: 0, start: 0 });

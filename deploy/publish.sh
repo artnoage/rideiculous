@@ -9,7 +9,7 @@ python3 - "$tmp/game" "$id" <<'P'
 import base64, hashlib, json, pathlib, re, sys
 d = pathlib.Path(sys.argv[1]); s = (d / "index.html").read_text(); (d / "index.html").unlink()
 h = base64.b64encode(hashlib.sha256(re.search(r'<script type="importmap">(.*?)</script>', s, re.S)[1].encode()).digest()).decode()
-csp = f"default-src 'none'; script-src 'self' 'sha256-{h}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'"
+csp = f"default-src 'none'; script-src 'self' 'sha256-{h}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://metaskepsis.com; manifest-src 'self'; base-uri 'self'; form-action 'none'"
 assert s.count('<meta charset="utf-8">') == 1
 (d.parent / "index.html").write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp}"><base href="/rideiculous/r/{sys.argv[2]}/">'))
 m = json.loads((d / "manifest.json").read_text()); m["start_url"] = m["scope"] = m["id"] = "/rideiculous/"; (d / "manifest.json").write_text(json.dumps(m))
