@@ -12,7 +12,7 @@ export const hill = (x, z, cx, cz, r, h, p) => { const f = max(0, 1 - hypot(x - 
 // metres into the sea (Copacabana to the east, the bay to the north, the ocean to the south), and the shore: beach, then deep water
 export const wet = (x, z) => max(x - 214 + sin(z * .021) * 6, min(-186 - z, x - 94), z - 272, -282 - z, -350 - x), shore = (u) => (u < 22 ? 1.5 - u * .07 : max(-16, -.04 - (u - 22) * .45));
 
-export const LEVEL = { id: 'rio', name: 'Carnival Rush', line: 'Samba first, brakes later', yell: 'OLÊ OLÊ!', song: 'Carnival Rush', field: [-370, -330, 370, 310, 2.2],
+export const LEVEL = { id: 'rio', name: 'Carnival Rush', line: 'Samba first, brakes later', yell: 'OLÊ OLÊ!', song: 'Carnaval não pode parar', field: [-370, -330, 370, 310, 2.2],
   // Sambadrome, the lagoon road, up through the forest under Corcovado, the favela and its rooftops, down past Sugar Loaf, Copacabana, back to the parade
   pts: [[48, 134, 3, 10, 2, 'plaza'], [-18, 136, 3, 10, 2, 'plaza'], [-84, 132, 3, 10, 2, 'plaza'], [-150, 110, 3, 9, 3, 'tarmac'], [-186, 66, 3, 9, 3, 'tarmac'], [-198, 14, 3.2, 9, 3, 'tarmac'], [-188, -36, 5.5, 8.5, 3, 'mud'], [-210, -90, 9.5, 8.5, 3, 'mud'], [-176, -131, 13.5, 8.5, 3, 'mud'],
     [-123, -126, 16, 8, 1.5, 'favela'], [-72, -157, 19, 8, 1.5, 'favela'], [-26, -136, 22, 8, 1.5, 'favela'], [17, -150, 24, 8.5, .5, 'roof'], [67, -162, 24, 8.5, .5, 'roof'], [125, -152, 18, 8.5, 3, 'tarmac'], [166, -120, 11, 8.5, 3, 'tarmac'], [188, -66, 5, 9, 2, 'stone'], [194, -6, 3, 9, 2, 'stone'], [190, 54, 3, 9, 2, 'stone'], [171, 103, 3, 9.5, 2, 'tarmac'], [124, 130, 3, 10, 2, 'plaza']],
