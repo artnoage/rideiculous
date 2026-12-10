@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { WebSocketServer } from 'ws';
 
 export const VERSION = 1, SEATS = 9;
-const RIDES = ['croc', 'carriage', 'ostrich', 'tub', 'kilim', 'snail', 'octopus', 'trolley', 'unicorn', 'tapsaki'], COURSES = ['island', 'canyon', 'alps', 'sushi', 'jungle', 'moon', 'starry', 'compo', 'chirico', 'frida', 'klimt', 'rousseau'], LAPS = [1, 3, 5, 7], ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+const RIDES = ['croc', 'carriage', 'ostrich', 'tub', 'kilim', 'snail', 'octopus', 'trolley', 'unicorn', 'tapsaki'], COURSES = ['island', 'canyon', 'alps', 'sushi', 'jungle', 'moon', 'starry', 'compo', 'chirico', 'frida', 'klimt', 'rousseau', 'venice', 'botticelli', 'pyramid', 'tomb', 'loch', 'mackintosh', 'rio', 'tarsila'], LAPS = [1, 3, 5, 7], ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const ORIGIN = /^https:\/\/(metaskepsis\.com|([a-z0-9-]+\.)*itch\.zone)$/, DEV = /^http:\/\/(localhost|127\.0\.0\.1|100\.\d+\.\d+\.\d+)(:\d+)?$/;
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clean = (s) => String(s ?? '').replace(/[\p{C}<>&"]/gu, '').trim().slice(0, 14);

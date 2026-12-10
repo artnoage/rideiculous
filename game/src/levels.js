@@ -1,5 +1,9 @@
 // Course data. A point is [x, z, height, half width, verge, surface, 'open' = no wall, you can fall off]. `rows` is where the first row of power-ups stands.
 import { fbm, noise, ss, bed, GAPS } from './track.js';
+import * as venice from './venice-def.js';
+import * as pyramid from './pyramid-def.js';
+import * as loch from './loch-def.js';
+import * as rio from './rio-def.js';
 const { min, max, abs, hypot, sin } = Math;
 
 export const LEVELS = [
@@ -38,9 +42,13 @@ export const LEVELS = [
     pts: [[-60, 126, 10, 10, .3, 'dance'], [0, 128, 10, 10, .3, 'dance'], [60, 118, 10, 10, .3, 'dance'], [112, 88, 14, 8.5, .3, 'glass'], [134, 36, 20, 9, .2, 'glass', 'open'], [102, -12, 26, 8.5, .3, 'glass'], [42, -22, 30, 8.5, .3, 'cheese'], [-18, 0, 34, 8.5, .3, 'cheese'], [-72, 36, 38, 8.5, .3, 'cheese'], [-126, 32, 42, 8.5, .3, 'glass'], [-156, -16, 44, 9.5, .2, 'glass', 'open'], [-136, -74, 44, 9, .3, 'dance'], [-86, -102, 42, 9, .3, 'dance'], [-32, -92, 33, 8.5, .3, 'glass'], [-4, -52, 25, 8.5, .3, 'glass'], [2, -8, 18, 8.5, .3, 'glass'], [-12, 40, 12, 8.5, .3, 'cheese'], [-54, 72, 9, 8.5, .3, 'cheese'], [-104, 76, 8, 8.5, .3, 'cheese'], [-130, 106, 9, 9, .3, 'dance'], [-102, 128, 10, 10, .3, 'dance']],
     gaps: [[-66, -102, 18, 2.4, 14], [122, 10, 12, 1.8, 12]], rows: [30, 125], pads: [[92, 102, 0], [133, 22, 0], [10, -14, 2], [-102, -94, 0], [1, 0, 0], [-128, 96, 2]], cross: { kind: 'mouse', n: 4, at: [-32, 58] }, splash: 'space', dropRel: 15, gravity: .72, night: true },
 ];
+// The world tour: each country keeps everything of its own in <id>-def.js (course, painting, power-ups, animal, light).
+export const WORLD = [venice, pyramid, loch, rio]; LEVELS.push(...WORLD.map((w) => w.LEVEL));
 // Psychedelic versions, one painter per course: same track, rules and power-ups as `base`, painted scenery. ART_OF maps a course to its painting.
 const art = (base, o) => ({ ...LEVELS.find((l) => l.id === base), base, ...o });
 export const ART = [art('island', { id: 'chirico', name: 'The Enigma of Opa', line: 'By Gyro de Chirico', yell: 'METAPHYSICAL!' }), art('canyon', { id: 'frida', name: 'Viva la Sandía', line: 'By Frida Cactlo', yell: '¡VIVA!' }), art('alps', { id: 'klimt', name: 'The Cow in Gold', line: 'By Gustav Klimb', yell: 'GOLDEN!' }),
-  art('sushi', { id: 'compo', name: 'Sushi No. 8', line: 'By Wasabi Kandinsky', yell: 'BRAVO!' }), art('jungle', { id: 'rousseau', name: 'Rex in a Tropical Storm', line: 'By Henri Roarsseau', yell: 'SURPRISED!' }), art('moon', { id: 'starry', name: 'Starry Cheese', line: 'By Vincent van Goat', yell: 'MASTERPIECE!' })], COURSES = [...LEVELS, ...ART];
+  art('sushi', { id: 'compo', name: 'Sushi No. 8', line: 'By Wasabi Kandinsky', yell: 'BRAVO!' }), art('jungle', { id: 'rousseau', name: 'Rex in a Tropical Storm', line: 'By Henri Roarsseau', yell: 'SURPRISED!' }), art('moon', { id: 'starry', name: 'Starry Cheese', line: 'By Vincent van Goat', yell: 'MASTERPIECE!' }), ...WORLD.map((w) => art(w.LEVEL.id, w.ART))], COURSES = [...LEVELS, ...ART];
+// two cups: the first six courses, then the world tour
+export const CUPS = [{ name: 'Grand Prix', sub: 'Six courses, one cup', ids: LEVELS.slice(0, 6).map((l) => l.id) }, { name: 'World Tour', sub: 'Four countries, one cup', ids: WORLD.map((w) => w.LEVEL.id) }];
 export const ART_OF = Object.fromEntries(ART.map((a) => [a.base, a.id])), styled = (id, psy) => (psy && ART_OF[id]) || id;
 export const levelById = (id) => COURSES.find((l) => l.id === id) || LEVELS[0];
