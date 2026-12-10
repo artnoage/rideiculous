@@ -26,7 +26,7 @@ export const isle = (x, z) => ISLES.find(([a, b, r]) => hypot(x - a, z - b) < r)
 export const FLATS = [[-136, -2, 40, 76], [-58, -14, 66, 122], [150, 214, -142, -118]], flatAt = (x, z) => FLATS.some(([a, b, c, d]) => x > a && x < b && z > c && z < d);
 export const lagoon = (x, z, d, inn) => z > 141.5 || (d > 100 && !inn()) || (x < -260 && z > 52);
 
-export const LEVEL = { id: 'venice', name: 'Gondola Gran Premio', line: 'Mind the gap. The gap is a canal', yell: 'MAMMA MIA!', song: 'Gondola Gran Premio', field: [-400, -300, 420, 390, 2],
+export const LEVEL = { id: 'venice', name: 'Gondola Gran Premio', line: 'Mind the gap. The gap is a canal', yell: 'MAMMA MIA!', song: 'Mamma mia, che corsa!', field: [-400, -300, 420, 390, 2],
   pts: [[130, 130, 1.6, 9.5, 1.5, 'stone'], [195, 130, 1.6, 9.5, 1.5, 'stone'], [244, 120, 1.6, 9, 1.2, 'stone'], [270, 83, 1.6, 8.5, 1.2, 'stone'], [274, 44, 1.6, 8.5, 1, 'stone'],
     [276, 28, 1.9, 8, .8, 'marble'], [276, 16, 3.8, 8, .8, 'marble'], [276, 4, 1.9, 8, 1, 'stone'], [272, -44, 1.6, 8.5, 1.2, 'stone'], [250, -88, 1.6, 8.5, 1.2, 'tarmac'],
     [203, -109, 1.6, 10, 1.5, 'tarmac'], [156, -114, 1.6, 10, 1.5, 'tarmac'], [125, -114, 1.8, 8.5, .8, 'marble'], [109, -114, 2.3, 8.5, .8, 'marble'], [93, -114, 1.7, 8.5, .8, 'stone'],
