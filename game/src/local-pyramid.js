@@ -177,3 +177,5 @@ export const SAY = {
   tzatziki: ['Molokhia in the face! Green, gooey, and delicious!', 'Green soup on every screen! Nobody can see a thing!'],
   zeus: ['The wrath of Ra! The sun god is not happy!', 'Ra strikes! Everyone ahead, a bit smaller now!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#8a5a2b', '#8a5a2b', '#6fae3f', '#c98b4a'] }); Object.assign(LOCAL.trojan, { col: ['#e8c89a', '#d9b26a'], snd: 'roar' });

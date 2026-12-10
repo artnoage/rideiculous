@@ -57,3 +57,5 @@ export const SAY = {
   tzatziki: ['Wasabi! Right up the nose!', 'Wasabi in the eyes! Everybody is crying!'],
   zeus: ['Raijin! The thunder god is drumming!', 'Thunder drums! Everybody in front just got very small!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#e8322e', '#e8322e', '#fff6e0', '#ffd23f'] }); Object.assign(LOCAL.trojan, { col: ['#f4f6fa', '#2f6fd0'], snd: 'whoosh' });

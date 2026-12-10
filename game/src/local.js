@@ -2,7 +2,8 @@
 // each country only changes how they look and sound. Opa Island keeps the Greek originals; a painting uses its country's set.
 // LOCAL[course][item] = { name, desc, mk: () => group (faces +z, like the originals in race.js MK), icon: [camera distance, look-at height, yaw],
 //   msg: the pop-up text (plates: when you smash them; tzatziki: when you throw it; pigeon: shown to the one robbed), gift: frappe only, the pop-up when the thief
-//   finds nothing and brings this instead; col: plates only, [colours] of the burst; goo: tzatziki only, [splat colour, bits colour] of what covers the screen }
+//   finds nothing and brings this instead; col: plates: [colours] of the burst; melon: [colours] of the splatter when it breaks;
+//   trojan: [dust, the burst when it falls apart]; snd: trojan only, the sound when it appears (a name from audio.js sfx, default 'neigh'); goo: tzatziki only, [splat colour, bits colour] of what covers the screen }
 // Host lines for a local item live under host-<course>-<item> in tools/lines.py.
 import * as canyon from './local-canyon.js';
 import * as alps from './local-alps.js';

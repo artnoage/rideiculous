@@ -55,3 +55,5 @@ export const SAY = {
   tzatziki: ['Swamp slime! Right in the eyes!', 'Slime! Everybody in front is wiping their goggles!'],
   zeus: ['A meteor! Ask the dinosaurs how this ends!', 'Incoming meteor! Everybody in front just got tiny!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#f4efd8', '#f4efd8', '#9fd36a', '#ffd34d'] }); Object.assign(LOCAL.trojan, { col: ['#8a6a3a', '#6fbf4a'], snd: 'roar' });

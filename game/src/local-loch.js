@@ -163,3 +163,5 @@ export const SAY = {
   tzatziki: ['Porridge in the face! Hot, thick, and salted!', 'Porridge on every screen! A hearty breakfast of blindness!'],
   zeus: ['Scottish weather! Rain, wind, and lightning, all at once!', 'Here comes the weather! Everyone ahead, smaller now!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#9aa0a8', '#c9ccd1', '#c9ccd1', '#e2463a'] }); Object.assign(LOCAL.trojan, { col: ['#e6e9ee', '#2f6b3a'], snd: 'whoosh' });

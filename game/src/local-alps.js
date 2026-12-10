@@ -165,3 +165,5 @@ export const SAY = {
   tzatziki: ['Fondue in the face! Hot cheese everywhere!', 'Melted cheese on every screen! Delicious and blinding!'],
   zeus: ['The thunder god! Everyone ahead, a bit smaller now!', 'Thunder in the Alps! Donar is not amused!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#ffd34d', '#ffd34d', '#f2b632', '#fff3c4'] }); Object.assign(LOCAL.trojan, { col: ['#f4f9ff', '#8a5a34'], snd: 'tick' });

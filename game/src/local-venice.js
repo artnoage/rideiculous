@@ -128,3 +128,5 @@ export const SAY = {
   tzatziki: ['Pesto in the eyes! Very fresh, very green!', 'Basil, garlic and pine nuts, all over the screen!'],
   zeus: ['Jupiter, king of the gods, is in a mood!', 'A thunderbolt from Jupiter! Everyone in front, shrunk!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#7a3b22', '#7a3b22', '#d8322a', '#5fa84a'] }); Object.assign(LOCAL.trojan, { col: ['#f2ead8', '#1a1a1a'], snd: 'splash' });

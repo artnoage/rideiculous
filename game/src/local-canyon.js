@@ -129,3 +129,5 @@ export const SAY = {
   tzatziki: ['Holy guacamole! Right in the eyes!', 'Guacamole on every screen! They cannot see a thing!'],
   zeus: ['Tlaloc, the rain god, is not amused!', 'Thunder from Tlaloc! Everyone in front, shrunk!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#e9c46a', '#e9c46a', '#d8322a', '#2a9d8f'] }); Object.assign(LOCAL.trojan, { col: ['#f0c890', '#ff4fd8'], snd: 'roar' });

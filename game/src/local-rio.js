@@ -121,3 +121,5 @@ export const SAY = {
   tzatziki: ['Acai in the eyes! Purple everywhere!', 'A whole bowl of acai, right on the screen!'],
   zeus: ['Tupa, the thunder, has spoken!', 'Thunder over Rio! Everyone in front, shrunk!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#4a2a1a', '#4a2a1a', '#ff4fd8', '#ffd23f'] }); Object.assign(LOCAL.trojan, { col: ['#f0d9a0', '#8a5a34'], snd: 'squeak' });

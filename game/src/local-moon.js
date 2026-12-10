@@ -60,3 +60,5 @@ export const SAY = {
   tzatziki: ['Squirty cheese! Right in the eyes!', 'Cheese from a can! Everybody in front is blind!'],
   zeus: ['Solar flare! Everybody in front just got tiny!', 'The sun is angry! Wear your sunscreen!'],
 };
+// how the rolling one splatters, and the dust, the farewell burst and the sound of the one that drives itself
+Object.assign(LOCAL.melon, { col: ['#e8322e', '#ffd34d', '#ffd34d', '#fff3c4'] }); Object.assign(LOCAL.trojan, { col: ['#d9c9a0', '#ffd23f'], snd: 'rocket' });
