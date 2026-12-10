@@ -221,4 +221,120 @@ but move that triceratops off my leg!
 
 [outro - saxophone]
 """)
+song("venice", "Mamma mia, che corsa!", "it", 150, "A minor", 120, "Italian-language comic tarantella pop song, fast mandolins, accordion, tambourine, pizzicato strings, upright bass, light drums, cheerful male lead vocal, clear lead vocal, shouting gang choir in the chorus, hilarious party mood, bright polished mix, 150 bpm", """
+[intro - mandolin]
+
+[verse]
+Sono partito da Venezia con la gondola in salita,
+il gondoliere canta forte, ma la strada è già finita.
+Un piccione sul cappello, una pizza nel motore,
+e la nonna sulla Vespa mi sorpassa con amore!
+
+[chorus]
+Mamma mia, che corsa! Mamma mia, che follia!
+Senza freni sul canale, arrivederci e così sia!
+Spaghetti nelle ruote, mozzarella sul sedile,
+Gondola Gran Premio, oggi vinco con lo stile!
+
+[verse]
+Ho girato sul ponte, sono finito nel canale,
+un turista mi fotografa, dice che non è normale.
+Il campanile suona, la pizza va nel forno,
+e se perdo questa gara, cambio nome e non ritorno!
+
+[chorus]
+Mamma mia, che corsa! Mamma mia, che follia!
+Senza freni sul canale, arrivederci e così sia!
+Spaghetti nelle ruote, mozzarella sul sedile,
+Gondola Gran Premio, oggi vinco con lo stile!
+
+[outro - accordion]
+""")
+song("pyramid", "Pyramid Scheme", "en", 140, "E minor", 120, "English comic Egyptian shaabi surf rock song, darbuka drums, mizmar and oud riffs, twangy surf guitar, hand claps, upright bass, cheeky male lead vocal, clear lead vocal, shouting gang choir in the chorus, hilarious party mood, bright polished mix, 140 bpm", """
+[intro - oud]
+
+[verse]
+I met a man beside the Nile who sold me something grand,
+a pyramid, a golden one, just slightly made of sand.
+He said bring two more friends along and they'll bring two of theirs,
+now half of Egypt's racing me on camels and on chairs!
+
+[chorus]
+Pyramid scheme! Pyramid scheme!
+Get in early, live the dream!
+Wrap me up and roll me down,
+I'm the fastest mummy in town!
+
+[verse]
+The sphinx has lost her nose again, she's looking in the sand,
+a mummy on a scooter has a bandage in his hand.
+The pharaoh wants his money back, the crocodile wants lunch,
+and I've been going round this tomb since Thursday after brunch!
+
+[chorus]
+Pyramid scheme! Pyramid scheme!
+Get in early, live the dream!
+Wrap me up and roll me down,
+I'm the fastest mummy in town!
+
+[outro - mizmar]
+""")
+song("loch", "Loch Mess", "en", 150, "D major", 120, "English comic Scottish ceilidh folk rock song, bagpipes, fiddle, accordion, bodhran and stomping drums, Scottish-accented male lead vocal, clear lead vocal, shouting pub choir in the chorus, hilarious party mood, bright polished mix, 150 bpm", """
+[intro - bagpipes]
+
+[verse]
+I set off up the Highlands with a haggis in my bag,
+the rain came down so sideways that it blew away my flag.
+A hairy coo was standing in the middle of the lane,
+I asked her for directions and she mooed at me again.
+
+[chorus]
+Och aye! What a Loch Mess!
+Wet socks, wet kilt and a soggy vest!
+Round the castle, over the hill,
+if Nessie's hungry, we're racing still!
+
+[verse]
+The piper on the hilltop played the only tune he knew,
+the sheep began to dance and then the hairy coos did too.
+And then the loch went bubbling and a long neck said hello,
+and every racer screamed at once and none of us went slow!
+
+[chorus]
+Och aye! What a Loch Mess!
+Wet socks, wet kilt and a soggy vest!
+Round the castle, over the hill,
+if Nessie's hungry, we're racing still!
+
+[outro - fiddle]
+""")
+song("rio", "Carnaval não pode parar", "pt", 150, "G major", 120, "Brazilian Portuguese-language comic samba carnival song, batucada drums, surdo, tamborim, cuica, cavaquinho, brass stabs, whistles, joyful male lead vocal, clear lead vocal, big shouting choir in the chorus, hilarious party mood, bright polished mix, 150 bpm", """
+[intro - batucada]
+
+[verse]
+Saí de casa atrasado, com a fantasia ao contrário,
+montei numa capivara que não tinha horário.
+Na avenida do samba, sem freio e sem juízo,
+o carro alegórico passou e me deixou no prejuízo!
+
+[chorus]
+Olê olê, olê olá! Carnaval não pode parar!
+Sem freio na ladeira, com confete no olhar!
+Olê olê, olê olá! A bola vai curvar!
+Quem chegar primeiro samba até o sol raiar!
+
+[verse]
+Passei por Copacabana na calçada de ondinha,
+o Cristo abriu os braços e gritou: devagarinho!
+Subi o Pão de Açúcar num bondinho sem motor,
+e a minha avó de plumas me passou no corredor!
+
+[chorus]
+Olê olê, olê olá! Carnaval não pode parar!
+Sem freio na ladeira, com confete no olhar!
+Olê olê, olê olá! A bola vai curvar!
+Quem chegar primeiro samba até o sol raiar!
+
+[outro - whistles and drums]
+""")
 json.dump({"songs": S}, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
