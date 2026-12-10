@@ -22,11 +22,11 @@ export const post = `varying vec2 u; uniform sampler2D tex,ori; uniform vec2 px;
     for(int i=0;i<4;i++){ vec2 q=vec2(i==0?1.:i==1?-1.:0.,i==2?1.:i==3?-1.:0.); vec3 a=texture2D(tex,u+q*s).rgb, b=texture2D(tex,u+q*s*2.).rgb; float wa=exp(-dot(a-o,a-o)*70.), wb=exp(-dot(b-o,b-o)*70.)*.7; c+=a*wa+b*wb; W+=wa+wb; } c/=W;
     vec2 e=px*1.2; float gx=lt(u+vec2(e.x,0.))-lt(u-vec2(e.x,0.))+.5*(lt(u+e)-lt(u-vec2(e.x,-e.y))+lt(u+vec2(e.x,-e.y))-lt(u-e)), gy=lt(u+vec2(0.,e.y))-lt(u-vec2(0.,e.y))+.5*(lt(u+e)-lt(u+vec2(e.x,-e.y))+lt(u-vec2(e.x,-e.y))-lt(u-e)); float ed=length(vec2(gx,gy));
     float l=L(c), q=floor(l*5.+.5)/5.; c*=mix(1.,(q+.04)/(l+.04),.6);
-    vec3 b=c; float d=9.; near(c,${v3(WHITE)},b,d); near(c,${v3(INK)},b,d); near(c,${v3(SILVER)},b,d); near(c,${v3(ROSE)},b,d); near(c,${v3(ROSE2)},b,d); near(c,${v3(LILAC)},b,d); near(c,${v3(SAGE)},b,d); near(c,${v3('#6f9a6a')},b,d); near(c,${v3('#8a86a0')},b,d);
+    vec3 b=c; float d=9.; near(c,${v3(WHITE)},b,d); near(c,${v3(INK)},b,d); near(c,${v3(SILVER)},b,d); near(c,${v3('#c8b4dc')},b,d); near(c,${v3('#dcc8e4')},b,d); near(c,${v3(ROSE)},b,d); near(c,${v3(ROSE2)},b,d); near(c,${v3(LILAC)},b,d); near(c,${v3(SAGE)},b,d); near(c,${v3('#6f9a6a')},b,d); near(c,${v3('#8a86a0')},b,d);
     c=mix(vec3(L(c)),c,1.25); c=mix(c,b,.3); c=mix(c,${v3(INK)},smoothstep(.09,.24,ed)*.85);
     vec2 w=u/px; c*=.985+.03*bh(floor(w*.5)); float g=max(step(.985,fract(w.x/7.)),step(.985,fract(w.y/7.))); c*=1.-g*.012;
-    vec2 v=u-.5; c=mix(c,${v3(WHITE)},smoothstep(.3,.6,dot(v,v)*1.3)*.25); gl_FragColor=vec4(c,1.); }`;
-export const look = { exp: .94, env: .34, floor: '#c8bcd0', cool: .15 };
+    vec2 v=u-.5; c*=1.-dot(v,v)*.25; gl_FragColor=vec4(c,1.); }`;
+export const look = { exp: .9, env: .3, floor: '#a898c0', cool: .15 };
 
 // ---- the power-up holder: a white lattice box with a Glasgow rose on each face
 const roseC = (x, X, Y, R) => { for (const [r, col] of [[1, ROSE], [.74, ROSE2], [.5, ROSE], [.26, '#a8306a']]) { x.fillStyle = col; x.beginPath(); x.arc(X, Y, R * r, 0, 7); x.fill(); } x.strokeStyle = INK; x.lineWidth = 3; for (const r of [1, .74, .5]) { x.beginPath(); x.arc(X, Y, R * r, -.5, 4.4); x.stroke(); } };
@@ -43,18 +43,18 @@ function heaven() {
     fragmentShader: `precision highp float; varying vec3 d; uniform vec3 sun;
       float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       void main(){ vec3 v=normalize(d); float y=v.y, a=atan(v.z,v.x);
-        vec3 c=mix(${v3('#f4eef4')},${v3('#e6daec')},smoothstep(.0,.15,y)); c=mix(c,${v3('#d2c4e2')},smoothstep(.12,.45,y)); c=mix(c,${v3('#a894c4')},smoothstep(.45,1.,y));
-        float k=n(vec2(a*2.5,y*9.)+3.), band=smoothstep(.03,.12,y)*smoothstep(.5,.2,y); c=mix(c,${v3('#ffffff')},smoothstep(.55,.58,k)*band*.85); c=mix(c,${v3('#8a7aa8')},smoothstep(.015,.0,abs(k-.55))*band*.6);
+        vec3 c=mix(${v3('#ecd6e2')},${v3('#e0cce6')},smoothstep(.0,.15,y)); c=mix(c,${v3('#ccbae0')},smoothstep(.12,.45,y)); c=mix(c,${v3('#a892c6')},smoothstep(.45,1.,y));
+        float k=n(vec2(a*2.5,y*9.)+3.), band=smoothstep(.03,.12,y)*smoothstep(.5,.2,y); c=mix(c,${v3('#f0dcea')},smoothstep(.5,.62,k)*band*.6);
         float ln=step(.993,fract(a*18./6.2832+.5))*smoothstep(.06,.2,y)*smoothstep(.9,.5,y); c=mix(c,${v3('#9a88b8')},ln*.3);
-        if(y<0.) c=mix(${v3('#eee8ee')},${v3('#c0b8c8')},smoothstep(0.,-.2,y)); gl_FragColor=vec4(c,1.); }` }));
+        if(y<0.) c=mix(${v3('#dccae6')},${v3('#b4a4c8')},smoothstep(0.,-.2,y)); gl_FragColor=vec4(c,1.); }` }));
   m.renderOrder = -1; m.frustumCulled = false; W.g.add(m); W.sky = m; return m;
 }
 
 export function build() {
-  heaven(); W.g.parent.fog = new THREE.Fog('#e6dcec', 170, 950); ranges(['#d6cce2', '#e6e0ec']);
-  const sg = Cx(SAGE), sg2 = Cx('#a8c48e'), li = Cx('#bca8d8'), sv = Cx(SILVER), wh = Cx('#efeee8'), dk = Cx('#8a86a0');
+  heaven(); W.g.parent.fog = new THREE.Fog('#d4c4e0', 200, 1100); ranges(['#a996c6', '#bfaed6']);
+  const sg = Cx(SAGE), sg2 = Cx('#a8c48e'), li = Cx('#bca8d8'), sv = Cx('#a99cc4'), wh = Cx('#cdc4dc'), dk = Cx('#7a7096');
   terrain((c, x, h, z, sl) => { const f = fbm(x * .02, z * .02), p = noise(x * .04 + 7, z * .04 + 2); c.copy(f > .52 ? sg2 : sg); if (p > .56 && h > 4) c.copy(li); if (h > 42) c.copy(sv); if (sl > 1) c.copy(dk); if (h < 2.2) c.copy(wh); if (h < .2) c.copy(sv); }, { cut: -40, tint: .12, bump: .05, scale: 1.6 });
-  lochWater({ shallow: 'vec3(.8,.82,.86)', deep: 'vec3(.54,.55,.66)', deeper: 'vec3(.38,.36,.52)', sky0: 'vec3(.97,.96,.98)', sky1: 'vec3(.78,.72,.88)', foam: 'vec3(1.)' });
+  lochWater({ shallow: 'vec3(.66,.63,.78)', deep: 'vec3(.5,.46,.66)', deeper: 'vec3(.36,.31,.54)', sky0: 'vec3(.44,.36,.52)', sky1: 'vec3(.36,.3,.5)', foam: 'vec3(.96,.94,.98)' });
   // ---- the road: silver setts in a black grid, white flagstones with roses, polished black with long white lines, lattice edges on the moor
   const grid = (tile, line, f) => tex(512, 512, (x, w) => { x.fillStyle = line; x.fillRect(0, 0, w, w); for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { x.fillStyle = tile(i, j); x.fillRect(i * 64 + 3, j * 64 + 3, 58, 58); } f?.(x, w); grain(x, w, w, 2500, .08); });
   const cob = grid((i, j) => ((i * 7 + j * 3) % 11 ? '#e4e2e6' : '#cfcbd6'), '#9a94a6', (x) => { for (const [X, Y] of [[40, 40], [296, 296]]) { x.fillStyle = INK; x.fillRect(X - 6, Y - 6, 76, 76); x.fillStyle = WHITE; x.fillRect(X - 2, Y - 2, 68, 68); sq(x, X, Y, 16, 6); } });
