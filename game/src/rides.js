@@ -1,4 +1,4 @@
-// The ten rides and their riders (nine race at a time). Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
+// The eleven rides and their riders (nine race at a time). Forward is +z, ground is y=0. Every ride: {g, anim(t, dt, st)}.
 // st: {v: 0..1.4 speed, steer: -1..1, phase: gait phase, air, spin, boost, mood}
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -287,7 +287,9 @@ R.unicorn = () => {
 
 // Tapsaki, a little girl's favourite teddy (made from a photo with Tripo, cut down in Blender), surfing on a tapsi: Yiayia's round baking tray
 let bear = null, teddy = null; const plush = () => bear ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('models/tapsaki.glb')).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .95; q.metalness = 0; q.color.setRGB(1.3, 1.27, 1.2); q.normalScale?.set(.45, .45); q.emissive.set('#4a4438'); q.emissiveIntensity = .5; return (teddy = m); }).catch(() => null);
-export const ridesReady = plush();
+// Maurice, a very large tuxedo cat (from his owner's photos: Qwen-Image-Edit made him a cartoon, TRELLIS made him 3D, Blender cut him down)
+let cat = null, kitty = null; const puss = () => cat ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('models/maurice.glb')).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .55; q.metalness = 0; return (kitty = m); }).catch(() => null);
+export const ridesReady = Promise.all([plush(), puss()]);
 R.tapsaki = () => {
   const g = G(), tray = G(g, 0, .1, 0), b = G(tray, 0, .1, 0), add = (m) => { if (!m) return; const c = new THREE.Mesh(m.geometry, m.material); c.castShadow = true; c.receiveShadow = true; b.add(c); }; if (teddy) add(teddy); else plush().then(add);
   // the tapsi: hammered aluminium, a rolled rim, two little handles and the brown ring of forty years of pastitsio
@@ -303,6 +305,33 @@ R.tapsaki = () => {
   } };
 };
 
+// Maurice's motorbike: a cherry-red retro bike, fat tyres, chrome, two exhausts that flame on boost
+R.maurice = () => {
+  const g = G(), all = G(g), rear = G(all, 0, .4, -.9), bike = G(rear, 0, -.4, .9), paint = new THREE.MeshPhysicalMaterial({ color: '#d8262c', roughness: .28, clearcoat: 1 }), tyre = new THREE.MeshStandardMaterial({ color: '#1f1c1c', roughness: .85 }), lth = new THREE.MeshStandardMaterial({ color: '#3a2418', roughness: .65 });
+  const wheel = (z) => { const w = G(bike, 0, .4, z); const t = mesh(new THREE.TorusGeometry(.3, .11, 12, 30), tyre, w); t.rotation.y = PI / 2; const rim = mesh(new THREE.TorusGeometry(.2, .025, 8, 26), M.steel, w); rim.rotation.y = PI / 2; const hub = mesh(new THREE.CylinderGeometry(.08, .08, .2, 14), M.steel, w); hub.rotation.z = PI / 2; for (let i = 0; i < 8; i++) { const sp = mesh(new THREE.BoxGeometry(.014, .014, .4), M.steel, w); sp.rotation.x = i * PI / 8; } return w; };
+  const wh = [wheel(.95), wheel(-.9)];
+  const fender = (z, a0) => { const f = mesh(new THREE.TorusGeometry(.43, .07, 8, 20, PI * .55), paint, bike, 0, .4, z); f.rotation.set(0, PI / 2, a0); f.scale.set(1, 1, 1.9); };
+  fender(.95, PI * .2); fender(-.9, PI * .25);
+  [-1, 1].forEach((s) => { pole([s * .13, .4, .95], [s * .11, 1.08, .66], .035, M.steel, bike); pole([s * .12, .4, -.9], [s * .1, .78, -.3], .03, M.steel, bike); });
+  pole([0, .5, .62], [0, .55, -.6], .055, M.steel, bike); pole([0, .78, .62], [0, .8, -.5], .045, M.steel, bike);
+  const tank = mesh(SG, paint, bike, 0, .93, .36); tank.scale.set(.27, .2, .4); const stripe = mesh(SG, M.white, bike, 0, .935, .36); stripe.scale.set(.276, .055, .385);
+  const eng = mesh(new THREE.BoxGeometry(.34, .32, .46), M.dark, bike, 0, .55, .12); for (let i = 0; i < 4; i++) mesh(new THREE.BoxGeometry(.42, .025, .4), M.steel, bike, 0, .44 + i * .075, .12);
+  const seat = mesh(SG, lth, bike, 0, .86, -.32); seat.scale.set(.3, .09, .5);
+  const bar = pole([-.44, 1.16, .6], [.44, 1.16, .6], .03, M.steel, bike); [-1, 1].forEach((s) => { pole([s * .44, 1.16, .6], [s * .58, 1.16, .55], .045, M.dark, bike); pole([s * .3, 1.16, .6], [s * .36, 1.25, .66], .015, M.steel, bike); });
+  const lamp = mesh(new THREE.CylinderGeometry(.15, .12, .14, 18), M.steel, bike, 0, 1.0, .86); lamp.rotation.x = PI / 2; const lens = mesh(new THREE.CircleGeometry(.13, 18), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2, 1.4) }), bike, 0, 1.0, .935);
+  const fl = [-1, 1].map((s) => { pole([s * .2, .45, .2], [s * .25, .55, -1.02], .05, M.steel, bike); const tip = mesh(new THREE.CylinderGeometry(.07, .06, .12, 12), M.dark, bike, s * .25, .55, -1.05); tip.rotation.x = PI / 2; const f = new THREE.Mesh(new THREE.ConeGeometry(.07, .6, 10), M.flame); f.rotation.x = -PI / 2; f.position.set(s * .25, .55, -1.3); bike.add(f); return f; });
+  const plate = mesh(new THREE.BoxGeometry(.3, .16, .02), M.white, bike, 0, .78, -1.2); plate.rotation.x = -.2;
+  all.scale.setScalar(1.2);
+  // Maurice, the biggest rider in the game
+  const C = 1.45, body = G(bike, 0, .82, -.34); body.scale.setScalar(C); const add = (m) => { if (!m) return; const c = new THREE.Mesh(m.geometry, m.material); c.castShadow = true; c.receiveShadow = true; body.add(c); }; if (kitty) add(kitty); else puss().then(add);
+  return { g, tall: 3, anim(t, dt, st) {
+    const v = min(1.3, st.v), p = st.phase; wh.forEach((w) => { w.rotation.x += st.v * 70 * dt; });
+    rear.rotation.x = st.boost ? -.32 + sin(t * 9) * .04 : st.air ? -.12 : 0; bike.rotation.z = -st.steer * .28; bike.position.y = -.4 + abs(sin(t * 23)) * .015 * v;
+    body.rotation.z = -st.steer * .18; body.rotation.y = st.spin ? t * 14 : st.steer * .2; body.rotation.x = (st.boost ? .2 : .05 * v); const sq = st.mood > 0 || st.air ? abs(sin(t * 12)) * .07 : sin(p) * .015 * v; body.scale.set(C * (1 + sq), C * (1 - sq), C * (1 + sq)); body.position.y = .82 + sq * .3;
+    fl.forEach((f) => { const l = (st.v < .05 ? .02 : .3 + v * .4 + (st.boost ? 1.2 : 0)) * (.85 + Math.random() * .3); f.scale.set(1, l, 1); f.position.z = -1.1 - .3 * l; });
+  } };
+};
+
 // speed, accel, handling, weight: 1..5
 export const RIDES = [
   { id: 'croc', name: 'Snappy', who: 'and Dr. Dora Dundas', line: 'Has eaten three sat-navs. Still lost.', s: [4, 2, 3, 5], step: 'slap', gait: 11 },
@@ -315,6 +344,7 @@ export const RIDES = [
   { id: 'trolley', name: 'Goat in Aisle 5', who: 'Goat', line: 'One wheel goes its own way. So does Goat.', s: [3, 5, 3, 2], step: 'rattle', gait: 10 },
   { id: 'unicorn', name: 'Definitely a Unicorn', who: 'Zoe, six, and Kevin', line: 'Please do not lick the horn.', s: [3, 4, 4, 2], step: 'hoof', gait: 13 },
   { id: 'tapsaki', name: 'The Tapsi', who: 'Tapsaki, a very brave teddy', line: 'Still smells of moussaka.', s: [4, 3, 4, 2], step: 'rattle', gait: 6 },
+  { id: 'maurice', name: 'Purr Machine', who: 'Maurice, a very large cat', line: 'Sits on keyboards. Now sits on a motorbike.', s: [5, 2, 3, 5], step: 'rocket', gait: 8 },
 ];
 export const buildRide = (id) => R[id]();
 export { M, mesh, G as group, eye, std, SG, pole, lathe };
