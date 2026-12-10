@@ -186,6 +186,12 @@ L = {
  },
 }
 
+# the local everyday power-ups (Mexican guacamole instead of tzatziki and so on): host-<course>-<item>
+try:
+    from local_lines import SAY
+    L["host"].update(SAY)
+except ImportError: pass
+
 def items():
     for who, ev in L.items():
         for e, t in ev.items():
