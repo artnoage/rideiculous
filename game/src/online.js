@@ -1,5 +1,5 @@
 // The connection to the room server (../net/server.js): rooms, seats, a shared clock, and reconnecting.
-const V = 1, H = location.hostname, home = /(^|\.)metaskepsis\.com$/.test(H) || /itch\.zone$/.test(H), URL_ = new URLSearchParams(location.search).get('net') && !home ? new URLSearchParams(location.search).get('net') : home ? 'wss://metaskepsis.com/rideiculous/net' : `ws://${H}:8873/`;
+const V = 1, H = location.hostname, home = /(^|\.)(metaskepsis\.com|itch\.zone|ungrounded\.net|crazygames\.(com|net))$/.test(H), URL_ = new URLSearchParams(location.search).get('net') && !home ? new URLSearchParams(location.search).get('net') : home ? 'wss://metaskepsis.com/rideiculous/net' : `ws://${H}:8873/`;
 export const N = { room: null, id: 0, up: false, on: {} }; // on: room, load, go, no, sat, news, lost, back, gone
 let ws = null, me = null, off = 0, best = 1e9, beat = 0, tries = 0, leaving = false, again = 0;
 export const send = (t, o) => { if (ws?.readyState === 1) ws.send(JSON.stringify({ t, ...o })); };
