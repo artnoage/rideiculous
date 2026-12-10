@@ -64,6 +64,9 @@ L = {
   "rousseau": ["Rex in a Tropical Storm! Surprised? So is the dinosaur!", "Rex in a Tropical Storm, by Henri Roarsseau! Big leaves, and a very smiley dinosaur!", "Rex in a Tropical Storm! Bring an umbrella, and then a bigger umbrella!"],
   "cup": ["We have a champion! I have no idea how!", "Cup winners! Somebody polish that trophy!", "The cup is won! I need a little lie down!"],
   "pause": ["Tea break!", "Quick break! I'll keep the seats warm!", "Hold everything! I need a biscuit!"],
+  "tut-hi": ["Welcome to riding school! Rule one: hold on. There is no rule two.", "Riding school is now in session! Please do not feed the instructor!"],
+  "tut-nice": ["Lovely!", "Look at you go!", "Natural talent!", "Even the goat is impressed!", "Textbook! A very silly textbook, but still!", "Perfect! I think I'm going to cry!"],
+  "tut-done": ["You passed! You are now officially rideiculous!", "Graduation day! No hats, please, the crocodile eats them!"],
  },
  "croc": {
   "pick": ["Come along, Snappy! No eating the referee!", "Dr. Dundas reporting! Snappy, do stop chewing the flag.", "The expedition begins! Has anyone seen my compass? Oh, Snappy."],

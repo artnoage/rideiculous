@@ -3,6 +3,8 @@ A kart racer without karts. Ten silly rides (nine race at a time), six courses, 
 
 Play it at https://metaskepsis.com/rideiculous/ , or run `./play.sh` and open http://127.0.0.1:8871/ . No build step and no internet needed.
 
+**Tutorial:** on the home page; every control in turn on the island, first shown, then tried (`src/tutorial.js`).
+
 **Gamepad:** A go, B brake, RB hop and drift, RT attack, LT help (X and Y do the same), Start pause.
 **Phone or tablet (one player, held sideways):** slide the left thumb to steer; Drift, Brake and the two power-ups are buttons on the right; the ride accelerates by itself. Phones get lighter graphics (`src/quality.js`; `?low=1` or `?low=0` forces it).
 **Keyboard, one player:** arrows or WASD, Space drift, E attack, Q help, Esc pause, M mute.

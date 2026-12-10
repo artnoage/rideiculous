@@ -3,7 +3,7 @@ const K = {}, Q = {}; export const keyHooks = [];
 addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.repeat) { if (/Arrow|Space|Enter|Backspace/.test(e.code)) e.preventDefault(); return; } K[e.code] = 1; Q[e.code] = 1; for (const f of keyHooks) f(e); });
 addEventListener('keyup', (e) => { K[e.code] = 0; }); addEventListener('blur', () => { for (const k in K) K[k] = 0; });
 const KB = { wasd: { l: 'KeyA', r: 'KeyD', u: 'KeyW', d: 'KeyS', drift: ['Space', 'ShiftLeft'], use: ['KeyE'], help2: ['KeyQ'], cap: ['E', 'Q'], ok: ['Space'], no: ['KeyQ'], name: 'WASD keys', help: '<b>WASD</b> drive <b>Space</b> drift <b>E</b> attack <b>Q</b> help' }, arrows: { l: 'ArrowLeft', r: 'ArrowRight', u: 'ArrowUp', d: 'ArrowDown', drift: ['ShiftRight'], use: ['Enter'], help2: ['Backspace'], cap: ['Enter', '⌫'], ok: ['Enter'], no: ['Backspace'], name: 'Arrow keys', help: '<b>Arrows</b> drive <b>Right Shift</b> drift <b>Enter</b> attack <b>Backspace</b> help' } };
-const DIRS = ['l', 'r', 'u', 'd'], prev = new Map(), held = new Map(), zero = () => ({ steer: 0, gas: 0, drift: false, hop: false, use: false, help: false, aim: false, l: 0, r: 0, u: 0, d: 0, ok: 0, no: 0, start: 0 });
+const DIRS = ['l', 'r', 'u', 'd'], prev = new Map(), held = new Map(), zero = () => ({ steer: 0, gas: 0, drift: false, hop: false, use: false, help: false, aim: false, l: 0, r: 0, u: 0, d: 0, ok: 0, no: 0, start: 0, sel: 0 });
 export const devices = {}; // extra sources, such as the touch screen
 export let last = null; // the device used most recently
 export const touched = () => { last = 'touch'; };
@@ -19,7 +19,7 @@ function readPad(p) { // browsers call known pads "standard"; others arrive in t
   const b = (i) => !!p.buttons[i]?.pressed, a = (i) => p.axes[i] || 0, std = p.mapping === 'standard' || p.axes.length < 6, P = prev.get('pad' + p.index) || {};
   // a raw trigger rests at -1 but reads 0 until it is first touched
   const trig = (i, k) => { if (a(i) < -.5) P[k] = 1; return P[k] ? (a(i) + 1) / 2 : 0; }, lt = std ? p.buttons[6]?.value || +b(6) : trig(2, 'lt'), rt = std ? p.buttons[7]?.value || +b(7) : trig(5, 'rt'), hx = std ? b(15) - b(14) : Math.sign(Math.round(a(6))), hy = std ? b(13) - b(12) : Math.sign(Math.round(a(7))), x = a(0), y = a(1);
-  return { x, hx, lt, rt, ltSeen: P.lt, rtSeen: P.rt, drift: b(5), s: { ok: b(0), no: b(1), start: std ? b(9) : b(7), hop: b(5), use: rt > .5 || b(2), help: lt > .5 || b(3) || b(4) }, dir: { l: hx < 0 || x < -.55, r: hx > 0 || x > .55, u: hy < 0 || y < -.55, d: hy > 0 || y > .55 }, aim: hy > 0 || y > .55 };
+  return { x, hx, lt, rt, ltSeen: P.lt, rtSeen: P.rt, drift: b(5), s: { ok: b(0), no: b(1), start: std ? b(9) : b(7), sel: std ? b(8) : b(6), hop: b(5), use: rt > .5 || b(2), help: lt > .5 || b(3) || b(4) }, dir: { l: hx < 0 || x < -.55, r: hx > 0 || x > .55, u: hy < 0 || y < -.55, d: hy > 0 || y > .55 }, aim: hy > 0 || y > .55 };
 }
 let now = {};
 export function poll() { // call once a frame

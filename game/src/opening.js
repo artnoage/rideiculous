@@ -23,7 +23,8 @@ export function makeOpening({ stand, rides, env }) {
   const pop = (l, t) => { if (l.gone < 0 && t > l.born + .7) { l.gone = t; return true; } return false; }, ray = new THREE.Raycaster();
   return { scene, cam, letters,
     enter(quick) { t0 = quick ? 6 : 0; next = 11; for (const o of cast) { scene.add(o.m.g); o.m.g.visible = true; o.m.g.scale.setScalar(1.38); } letters.forEach((l, i) => { l.born = .5 + i * .09; l.gone = -1; }); },
-    size(a) { cam.aspect = a; const z = max(24.6 / (.536 * a), 12.6 / .536); cam.position.set(0, 4.6, z); cam.lookAt(0, 3.1, 0); cam.updateProjectionMatrix(); },
+    // l: pixels on the left taken by the menu, b: pixels at the bottom (the menu as a bottom sheet). The letters and riders fit and centre in the rest.
+    size(w, h, l = 0, b = 0) { const key = `${w} ${h} ${l} ${b}`; if (cam.userData.k === key) return; cam.userData.k = key; const top = b ? 56 : 0, rh = h - b - top, yc = top + rh / 2, F = b ? 2 * (h - yc) : h, z = max(24.6 * F / (.536 * (w - l)), 12.6 * F / (.536 * rh)); cam.position.set(0, 4.6, z); cam.lookAt(0, 3.1, 0); cam.aspect = (w + l) / F; if (l || b) cam.setViewOffset(w + l, F, 0, F / 2 - yc, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); },
     // returns 'pop', a ride id, or nothing
     poke(nx, ny) { ray.setFromCamera({ x: nx, y: ny }, cam); const h = ray.intersectObjects([...letters.map((l) => l.m), ...cast.map((o) => o.m.g)], true)[0]; if (!h) return null; const l = letters.find((q) => q.m === h.object); if (l) return pop(l, t0) ? 'pop' : null; const o = cast.find((q) => { let p = h.object; while (p && p !== q.m.g) p = p.parent; return !!p; }); if (o) { o.hop = 1; o.st.mood = 1.5; return o.r.id; } return null; },
     tick(dt, t) { t0 += dt; U.t.value = t; if (t0 > next) { next = t0 + 5 + Math.random() * 4; pop(letters[floor(Math.random() * 11)], t0); }
