@@ -32,3 +32,19 @@ m = json.loads((d / "manifest.json").read_text()); m["start_url"] = m["scope"] =
 P
 mkdir -p "$root/r"; [[ -d $root/r/$id ]] || { chmod -R a+rX "$tmp/game"; cp -r "$tmp/game" "$root/r/.$id"; mv -T "$root/r/.$id" "$root/r/$id"; }
 install -m 644 "$tmp/index.html" "$root/.index.new"; mv -f "$root/.index.new" "$root/index.html"; echo "published $id"
+# Keep the newest 3 release folders (a player with an open tab still finds their files), the hashed files they use,
+# and the three.js folders of the live page plus the 2 newest.
+python3 - "$root/r" "$id" "$root/index.html" <<'P'
+import pathlib, re, shutil, sys
+R, cur, page = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]).read_text(); new = lambda ds: sorted(ds, key=lambda q: q.stat().st_mtime, reverse=True)
+rel = new(q for q in R.iterdir() if q.is_dir() and re.fullmatch(r"[0-9a-f]{10}", q.name)); keep = {cur, *(q.name for q in rel[:3])}
+for q in rel:
+    if q.name not in keep: shutil.rmtree(q); print("removed release", q.name)
+used = {m for k in keep for m in re.findall(r"/f/([0-9a-f]{20}\.\w+)", (R / k / "src" / "files.js").read_text() if (R / k / "src" / "files.js").exists() else "")}
+gone = [q for q in (R / "f").iterdir() if q.is_file() and q.name not in used]
+for q in gone: q.unlink()
+vs = new(q for q in R.iterdir() if q.is_dir() and q.name.startswith("v-")); vkeep = {q.name for q in vs[:2]} | set(re.findall(r"/r/(v-[0-9a-f]{12})/", page))
+for q in vs:
+    if q.name not in vkeep: shutil.rmtree(q); print("removed", q.name)
+print(f"kept releases {sorted(keep)}; removed {len(gone)} unused hashed files")
+P
