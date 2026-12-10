@@ -158,7 +158,7 @@ function menus(now) {
 // ---- riding school (src/tutorial.js): one player, the island to themselves, every control in turn
 let tut = null;
 function endTut() { if (!tut) return; tut = null; $('tcard').hidden = true; document.body.classList.remove('tut'); }
-async function tutorial() { if (busy) return; const { makeTutorial } = await import('./tutorial.js'); human = 1; ps[0].dev = 'any'; ps[0].ready = false; cup = null; online = false; tut = makeTutorial({ race, $, dev: () => I.last, say, sfx: au.sfx, onEnd: (more) => { endTut(); if (more) pick(1); else title(); } }); go('island', false, { laps: 99, field: [] }); }
+async function tutorial() { if (busy) return; const { makeTutorial } = await import('./tutorial.js'); human = 1; ps[0].dev = 'any'; ps[0].ready = false; cup = null; online = false; tut = makeTutorial({ race, $, dev: () => (TOUCH && !I.last?.startsWith('pad') ? 'touch' : I.last), say, sfx: au.sfx, onEnd: (more) => { endTut(); if (more) pick(1); else title(); } }); go('island', false, { laps: 99, field: [] }); }
 $('tskip').onclick = () => tut?.skip(); $('texit').onclick = () => tut?.exit();
 // ---- home page
 $('tut').onclick = wake(tutorial);

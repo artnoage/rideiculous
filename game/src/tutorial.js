@@ -14,15 +14,15 @@ const PAD = `<svg viewBox="0 0 200 128" aria-hidden="true"><g fill="#dfe8f7" str
 const { abs } = Math;
 const STEPS = [
   { t: 'Go!', pad: ['a'], btn: ['<kbd>A</kbd>', '<kbd>W</kbd> or <kbd>↑</kbd>', ''], d: (b) => (b ? `Hold ${b} to ride. Faster, faster!` : 'On a phone your ride goes by itself. Just hang on!'), watch: 2.2, done: (k, s, dt) => k.v > 15 && (s.n += dt) > .7 },
-  { t: 'Steer', pad: ['ls'], btn: ['the <kbd>left stick</kbd>', '<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>', 'your left thumb, sliding'], d: (b) => `Steer left and right with ${b}.`, watch: 3, done: (k, s, dt, q) => { if (k.v > 6) { if (q.steer < -.4) s.l = 1; if (q.steer > .4) s.r = 1; } return s.l && s.r; } },
+  { t: 'Steer', pad: ['ls'], btn: ['the <kbd>left stick</kbd>', '<kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd>', 'your left thumb: slide it on the left half of the screen'], d: (b) => `Steer left and right with ${b}.`, watch: 3, done: (k, s, dt, q) => { if (k.v > 6) { if (q.steer < -.4) s.l = 1; if (q.steer > .4) s.r = 1; } return s.l && s.r; } },
   { t: 'Brake', pad: ['b'], btn: ['<kbd>B</kbd>', '<kbd>S</kbd> or <kbd>↓</kbd>', 'the brake button'], d: (b) => `Hold ${b} to stop. Keep holding it and you ride backwards.`, watch: 3, demo: (c, s) => { if (s.w > 1.6) c.gas = -1; }, done: (k, s, dt, q) => { if (k.v > 10) s.fast = 1; return s.fast && q.gas < 0 && k.v < 3; } },
   { t: 'Hop', pad: ['rb'], btn: ['<kbd>RB</kbd>', '<kbd>Space</kbd> or <kbd>Right Shift</kbd>', 'the drift button'], d: (b) => `Tap ${b} to hop. Good for little bumps.`, watch: 3, demo: (c, s) => { c.hop = s.w % 1 < s.dt * 1.01 && s.w > .5; }, done: (k, s, dt, q) => { if (q.hop) s.h = .6; s.h = (s.h || 0) - dt; return s.h > 0 && k.air > .05; } },
   { t: 'Drift for a boost', pad: ['rb', 'ls'], btn: ['<kbd>RB</kbd>', '<kbd>Space</kbd> or <kbd>Right Shift</kbd>', 'the drift button'], d: (b) => `In a bend, hold ${b} and steer into it. The sparks turn blue, then orange. Let go for a boost!`, watch: 10, show: (k, s) => s.boosted, done: (k, s) => s.boosted,
     // wait for a bend, hop, hold the slide until the sparks change colour, let go
     demo: (c, s, k) => { const q = T.sampleAt((k.dist + 20) % T.LEN); if (!s.on && abs(q.curv) > .01 && k.v > 15 && !k.air && s.w > .8) { s.on = s.w; c.hop = true; } if (!s.on) return; const a = s.w - s.on; if (a > 3.2 || (a > .9 && k.tier >= 1 && (a > 1.8 || abs(q.curv) < .006))) s.on = 0; else { c.drift = true; c.steer = Math.sign(q.curv || 1) * .85; } } },
   { t: 'Item boxes', pad: [], btn: ['', '', ''], d: () => 'Ride through a box with a question mark on it. It gives you something silly.', watch: 6, show: (k) => k.roll[0] > 0 || k.roll[1] > 0, done: (k) => k.roll[0] > 0 || k.roll[1] > 0 || k.its[0] || k.its[1], fresh: true },
-  { t: 'Attack', pad: ['rt'], btn: ['<kbd>RT</kbd>', '<kbd>E</kbd> or <kbd>Enter</kbd>', 'the right item box'], d: (b) => `Press ${b} to throw what is in the right box. This watermelon rolls ahead. Hold down as you throw it to throw it backwards.`, give: [0, 'melon'], watch: 2.6, demo: (c, s) => { c.use = s.w > 1.2 && !s.used; if (c.use) s.used = 1; }, done: (k, s) => s.had && !k.its[0] },
-  { t: 'Help', pad: ['lt'], btn: ['<kbd>LT</kbd>', '<kbd>Q</kbd> or <kbd>Backspace</kbd>', 'the left item box'], d: (b) => `Press ${b} to use what is in the left box. A frappé: pure speed!`, give: [1, 'frappe'], watch: 2.6, demo: (c, s) => { c.help = s.w > 1.2 && !s.used; if (c.help) s.used = 1; }, done: (k, s) => s.had && !k.its[1] },
+  { t: 'Attack', pad: ['rt'], btn: ['<kbd>RT</kbd>', '<kbd>E</kbd> or <kbd>Enter</kbd>', 'the red item button'], d: (b) => `Press ${b} to throw what is in the right box. This watermelon rolls ahead. Hold down as you throw it to throw it backwards.`, give: [0, 'melon'], watch: 2.6, demo: (c, s) => { c.use = s.w > 1.2 && !s.used; if (c.use) s.used = 1; }, done: (k, s) => s.had && !k.its[0] },
+  { t: 'Help', pad: ['lt'], btn: ['<kbd>LT</kbd>', '<kbd>Q</kbd> or <kbd>Backspace</kbd>', 'the blue item button'], d: (b) => `Press ${b} to use what is in the left box. A frappé: pure speed!`, give: [1, 'frappe'], watch: 2.6, demo: (c, s) => { c.help = s.w > 1.2 && !s.used; if (c.help) s.used = 1; }, done: (k, s) => s.had && !k.its[1] },
 ];
 
 export function makeTutorial({ race, $, dev, say, sfx, onEnd }) {
@@ -31,7 +31,7 @@ export function makeTutorial({ race, $, dev, say, sfx, onEnd }) {
   pad.innerHTML = PAD;
   function draw() {
     const st = STEPS[i], k = kind(); card.dataset.k = k;
-    $('tn').textContent = over ? '' : `${i + 1} / ${STEPS.length}`; $('tph').className = over ? 'ok' : ph === 'watch' ? '' : ph === 'go' ? 'go' : 'ok'; $('tph').textContent = over ? 'Done!' : ph === 'watch' ? 'Watch' : ph === 'go' ? 'Your turn' : 'Nice!';
+    $('tn').textContent = over ? '' : `${i + 1} / ${STEPS.length}`; $('tph').className = over ? 'ok' : ph === 'watch' ? '' : ph === 'go' ? 'yt' : 'ok'; $('tph').textContent = over ? 'Done!' : ph === 'watch' ? 'Watch' : ph === 'go' ? 'Your turn' : 'Nice!';
     $('tt').textContent = over ? 'You are ready!' : st.t; $('td').innerHTML = over ? 'That is everything. The rest is chaos. Press Start or Esc any time to pause.' : st.d(st.btn[k]);
     pad.hidden = k !== 0; pad.querySelectorAll('[data-k]').forEach((e) => e.classList.toggle('hl', !over && st.pad.includes(e.dataset.k)));
     $('tskip').innerHTML = over ? 'Race now!' : `Skip step ${k === 0 ? '<kbd>View</kbd>' : k === 1 ? '<kbd>Tab</kbd>' : ''}`; $('texit').innerHTML = over ? 'Back to the menu' : `Exit ${k === 1 ? '<kbd>Esc</kbd>' : ''}`;
