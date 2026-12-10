@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ell, sph, cap, box, blob, rgb, mirror } from './sdf.js';
+import { url } from './files.js';
 
 const { sin, cos, PI, abs, max, min } = Math;
 const G = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); p?.add(g); return g; };
@@ -286,9 +287,9 @@ R.unicorn = () => {
 };
 
 // Tapsaki, a little girl's favourite teddy (made from a photo with Tripo, cut down in Blender), surfing on a tapsi: Yiayia's round baking tray
-let bear = null, teddy = null; const plush = () => bear ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('models/tapsaki.glb')).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .95; q.metalness = 0; q.color.setRGB(1.3, 1.27, 1.2); q.normalScale?.set(.45, .45); q.emissive.set('#4a4438'); q.emissiveIntensity = .5; return (teddy = m); }).catch(() => null);
+let bear = null, teddy = null; const plush = () => bear ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync(url('models/tapsaki.glb'))).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .95; q.metalness = 0; q.color.setRGB(1.3, 1.27, 1.2); q.normalScale?.set(.45, .45); q.emissive.set('#4a4438'); q.emissiveIntensity = .5; return (teddy = m); }).catch(() => null);
 // Maurice, a very large tuxedo cat (from his owner's photos: Qwen-Image-Edit made him a cartoon, TRELLIS made him 3D, Blender cut him down)
-let cat = null, kitty = null; const puss = () => cat ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync('models/maurice.glb')).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .55; q.metalness = 0; return (kitty = m); }).catch(() => null);
+let cat = null, kitty = null; const puss = () => cat ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsync(url('models/maurice.glb'))).then((f) => { let m = null; f.scene.traverse((o) => { if (o.isMesh) m = o; }); const q = m.material; q.roughness = .55; q.metalness = 0; return (kitty = m); }).catch(() => null);
 export const ridesReady = Promise.all([plush(), puss()]);
 R.tapsaki = () => {
   const g = G(), tray = G(g, 0, .1, 0), b = G(tray, 0, .1, 0), add = (m) => { if (!m) return; const c = new THREE.Mesh(m.geometry, m.material); c.castShadow = true; c.receiveShadow = true; b.add(c); }; if (teddy) add(teddy); else plush().then(add);

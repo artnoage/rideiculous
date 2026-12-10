@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { ell, sph, cap, meshField } from './sdf.js';
 import * as T from './track.js';
 import { LOW } from './quality.js';
+import { url } from './files.js';
 
 export const { sin, cos, PI, abs, min, max, floor, hypot, atan2 } = Math;
 export const V = (x, y, z) => new THREE.Vector3(x, y, z), Cx = (h) => new THREE.Color(h);
@@ -89,7 +90,7 @@ export function grass(n, ok, col, flower) { const L = [], F = []; for (let k = 0
 
 // ---------------------------------------------------------------- Blender models
 // A .glb from models/, flattened to two meshes (painted and metal) with its colours in the vertices. The course loads without it if the file is missing.
-export function model(file, m) { const w = W; w.wait.push((async () => { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), s = (await new GLTFLoader().loadAsync(`models/${file}.glb`)).scene, B = [[], []]; s.applyMatrix4(m); s.updateMatrixWorld(true);
+export function model(file, m) { const w = W; w.wait.push((async () => { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), s = (await new GLTFLoader().loadAsync(url(`models/${file}.glb`))).scene, B = [[], []]; s.applyMatrix4(m); s.updateMatrixWorld(true);
   s.traverse((o) => { if (!o.isMesh) return; const src = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, g = new THREE.BufferGeometry(), n = src.attributes.position.count, K = new Float32Array(n * 3), v = src.attributes.color, c = o.material.color; for (let i = 0; i < n; i++) K.set(v ? [v.getX(i) * c.r, v.getY(i) * c.g, v.getZ(i) * c.b] : [c.r, c.g, c.b], i * 3); g.setAttribute('position', src.attributes.position.clone()); g.setAttribute('normal', src.attributes.normal.clone()); g.setAttribute('color', new THREE.BufferAttribute(K, 3)); g.applyMatrix4(o.matrixWorld); B[+(o.material.metalness > .5)].push(g); });
   B.forEach((L, i) => { if (!L.length) return; const q = new THREE.Mesh(mergeGeometries(L), i ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .2, metalness: .9 }) : new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, clearcoat: .5, clearcoatRoughness: .2 })); q.castShadow = q.receiveShadow = true; w.g.add(q); }); })().catch((e) => console.warn('model', file, e))); }
 
