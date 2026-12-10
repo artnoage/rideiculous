@@ -1,4 +1,4 @@
-"""Host lines for the local everyday power-ups, written by tools/local-lines.mjs from SAY in src/local-<course>.js. Do not edit by hand."""
+"""Host lines for the local everyday power-ups, written by local-lines.mjs from SAY in src/local-<course>.js. Do not edit by hand."""
 SAY = {
  "canyon-frappe": [
   "Cafe de olla! Cinnamon, sugar and pure rocket fuel!",
@@ -145,7 +145,7 @@ SAY = {
   "Thunder drums! Everybody in front just got very small!"
  ],
  "jungle-frappe": [
-  "Dino juice! Sixty six million years old, and still fizzy!",
+  "Dino juice! Sixty six million years old, and still bubbling!",
   "Coconut water! Prehistoric power!"
  ],
  "jungle-melon": [

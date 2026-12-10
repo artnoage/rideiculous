@@ -42,7 +42,7 @@ export const LOCAL = {
 };
 
 export const SAY = {
-  frappe: ['Dino juice! Sixty six million years old, and still fizzy!', 'Coconut water! Prehistoric power!'],
+  frappe: ['Dino juice! Sixty six million years old, and still bubbling!', 'Coconut water! Prehistoric power!'],
   melon: ['A dinosaur egg! Rolling, rolling, hatching!', 'Egg on the road! Do not sit on it!'],
   goose: ['Velociraptor! It has picked a target!', 'A raptor on the loose! Small arms, big ideas!'],
   oil: ['Tar pit! Ask the mammoths how that went!', 'Sticky tar on the road! Mind your feet!'],
