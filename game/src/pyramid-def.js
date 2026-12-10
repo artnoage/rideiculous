@@ -26,7 +26,7 @@ export const LEVEL = { id: 'pyramid', name: 'Pyramid Scheme', line: 'Get in earl
     // the oasis pond
     const r = hypot(x - POND[0], z - POND[1]); if (r < POND[2] + 16) land += (POND[3] - 3 + 3.6 * ss(POND[2] * .3, POND[2] + 2, r) - land) * (1 - ss(POND[2] + 2, POND[2] + 16, r));
     // the collapsed tomb shaft under the jump
-    const g = GAPS[0]; if (q.q > g.a - 1.5 && q.q < g.b + 1.5 && d < s.hw + 4) return s.y - 30;
+    const g = GAPS[0]; if (q.q > g.a - 11 && q.q < g.b + 3 && d < s.hw + 5.5) return s.y - 30;
     return bed(land, q, s.surf === 'corniche' ? 5 : s.surf === 'tomb' ? 3 : 10); } };
 export const ART = { id: 'tomb', name: 'The Book of the Dead Heat', line: 'By an unpaid scribe, 1300 BC', yell: 'ETERNAL!' };
 

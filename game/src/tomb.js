@@ -25,7 +25,7 @@ export const post = `varying vec2 u; uniform sampler2D tex,ori; uniform vec2 px;
     vec2 e=px*1.4; vec3 a=T(u+vec2(e.x,0.))-T(u-vec2(e.x,0.)),b=T(u+vec2(0.,e.y))-T(u-vec2(0.,e.y)); float g=length(a)+length(b); c=mix(c,vec3(.12,.07,.05),smoothstep(.2,.5,g)*.85);
     vec2 f=u/px; float pl=vn(f/5.)*.5+vn(f/23.)*.5; c*=.95+.09*pl; c=mix(c,c*.6+${v3(PLASTER)}*.4,smoothstep(.8,.86,vn(f/38.+7.))*.35);
     ${LOW ? '' : 'float cr=abs(vn(f/90.+3.)-.5); c*=1.-.3*smoothstep(.006,.001,cr)*step(.62,vn(f/260.));'}
-    float H=1./px.y, y=f.y, bw=max(10.,H*.022); if(y<bw||y>H-bw){ float k=mod(floor(f.x/(bw*.9)),4.), m=fract(f.x/(bw*.9)); vec3 bc=k<1.?${v3(RED)}:k<2.?${v3(LAPIS)}:k<3.?${v3(GREEN)}:${v3(YEL)}; c=m<.12?${v3(PLASTER)}:bc; float yy=y<bw?y:H-y; if(yy<2.5||abs(yy-bw)<2.)c=vec3(.1,.07,.05); c*=.93+.1*pl; }
+    float H=1./px.y, y=f.y, bw=max(5.,H*.011); if(y<bw||y>H-bw){ float k=mod(floor(f.x/(bw*.9)),4.), m=fract(f.x/(bw*.9)); vec3 bc=k<1.?${v3(RED)}:k<2.?${v3(LAPIS)}:k<3.?${v3(GREEN)}:${v3(YEL)}; c=m<.12?${v3(PLASTER)}:bc; float yy=y<bw?y:H-y; if(yy<1.5||abs(yy-bw)<1.2)c=vec3(.1,.07,.05); c*=.93+.1*pl; }
     c=mix(c,c*vec3(1.05,.99,.88),.5); gl_FragColor=vec4(c,1.); }`;
 export const look = { exp: 1.04, env: .45, floor: OCHRE };
 
@@ -40,19 +40,19 @@ export const box = { name: 'sarcophagus', snd: 'wood', cols: [LAPIS, OCHRE, RED,
 function heaven() {
   const k = LOW ? 1024 : 2048, t = tex(k * 2, k, (x, w, h) => { x.fillStyle = DEEP; x.fillRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, 0, h * .4); g.addColorStop(0, DEEP); g.addColorStop(1, LAPIS); x.fillStyle = g; x.fillRect(0, 0, w, h * .4);
     const star = (X, Y, r) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * PI / 5 - PI / 2, q = i % 2 ? r * .42 : r; x.lineTo(X + cos(a) * q, Y + sin(a) * q); } x.closePath(); x.fill(); };
-    x.fillStyle = YEL; for (let j = 0; j < 17; j++) for (let i = 0; i < 72; i++) star((i + (j % 2) * .5) / 72 * w, h * (.03 + j * .024), h * .007);
+    x.fillStyle = YEL; for (let j = 0; j < 19; j++) for (let i = 0; i < 72; i++) star((i + (j % 2) * .5) / 72 * w, h * (.03 + j * .023), h * .007);
     // Nut: fingertips on one horizon, toes on the other, her body covered with stars
     const nut = (cx, sp, top, foot) => { const S2 = sp / 2; x.save(); x.lineJoin = x.lineCap = 'round'; const P = new Path2D(); P.moveTo(cx - S2, foot); P.lineTo(cx - S2 + sp * .02, top + h * .06); P.quadraticCurveTo(cx - S2 + sp * .04, top, cx - S2 + sp * .14, top); P.lineTo(cx + S2 - sp * .16, top); P.quadraticCurveTo(cx + S2 - sp * .03, top + h * .005, cx + S2 - sp * .025, top + h * .07); P.lineTo(cx + S2, foot);
       P.lineTo(cx + S2 - sp * .05, foot); P.lineTo(cx + S2 - sp * .065, top + h * .06); P.quadraticCurveTo(cx + S2 - sp * .1, top + h * .035, cx + S2 - sp * .2, top + h * .035); P.lineTo(cx - S2 + sp * .16, top + h * .035); P.quadraticCurveTo(cx - S2 + sp * .07, top + h * .04, cx - S2 + sp * .055, top + h * .08); P.lineTo(cx - S2 + sp * .04, foot); P.closePath();
       x.lineWidth = h * .008; x.strokeStyle = INK; x.stroke(P); x.fillStyle = OCHRE; x.fill(P); x.save(); x.clip(P); x.fillStyle = LAPIS; for (let i = 0; i < 60; i++) star(cx - S2 + rnd() * sp, top + rnd() * (foot - top), h * .006); x.restore();
       x.fillStyle = OCHRE; x.beginPath(); x.ellipse(cx - S2 + sp * .12, top + h * .055, h * .018, h * .022, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = LAPIS; x.beginPath(); x.ellipse(cx - S2 + sp * .125, top + h * .045, h * .02, h * .018, 0, PI, PI * 2.2); x.fill(); x.fillStyle = WHITE; x.beginPath(); x.ellipse(cx - S2 + sp * .112, top + h * .055, h * .005, h * .003, 0, 0, 7); x.fill(); x.fillStyle = INK; x.beginPath(); x.arc(cx - S2 + sp * .11, top + h * .055, h * .002, 0, 7); x.fill();
       x.fillStyle = TURQ; x.fillRect(cx - S2 + sp * .16, top + h * .028, sp * .62, h * .008); x.restore(); };
-    nut(w * .27, w * .3, h * .31, h * .43); nut(w * .77, w * .3, h * .31, h * .43);
+    nut(w * .27, w * .3, h * .33, h * .47); nut(w * .77, w * .3, h * .33, h * .47);
     // the horizon: a register band with a procession and a row of glyphs, plaster and ochre below
-    x.fillStyle = PLASTER; x.fillRect(0, h * .425, w, h * .575); grain(x, w, h, 20000, .08, '120,80,40'); const y0 = h * .43, hh = h * .042; x.fillStyle = INK; x.fillRect(0, y0, w, h * .004); x.fillRect(0, y0 + hh, w, h * .004);
-    for (let i = 0; i < w; i += h * .016) { x.fillStyle = [RED, LAPIS, GREEN, YEL][floor(i / (h * .016)) % 4]; x.fillRect(i + 2, y0 - h * .012, h * .012, h * .011); }
+    x.fillStyle = PLASTER; x.fillRect(0, h * .466, w, h * .534); grain(x, w, h, 20000, .08, '120,80,40'); const y0 = h * .468, hh = h * .02; x.fillStyle = INK; x.fillRect(0, y0, w, h * .002); x.fillRect(0, y0 + hh, w, h * .002);
+    for (let i = 0; i < w; i += h * .008) { x.fillStyle = [RED, LAPIS, GREEN, YEL][floor(i / (h * .008)) % 4]; x.fillRect(i + 1, y0 - h * .005, h * .006, h * .0045); }
     for (let X = 10; X < w - 20;) { if (rnd() < .3) { for (let j = 0; j < 3; j++) glyph(x, floor(rnd() * 16), X, y0 + 6 + j * hh * .31, hh * .26, pickOf([LAPIS, INK, RED, GREEN])); X += hh * .35; } else { walker(x, X + hh * .1, y0 + hh * .08, hh * .86, { skin: pickOf([SKIN, SKIN2]), kilt: WHITE, collar: pickOf([TURQ, LAPIS, RED]), carry: rnd() < .5 ? pickOf([YEL, RED, GREEN]) : 0, arm: rnd() < .5 ? -.8 : 0 }); X += hh * .46; } }
-    x.fillStyle = OCHRE; x.fillRect(0, y0 + hh + h * .004, w, h * .006); }, false);
+    x.fillStyle = OCHRE; x.fillRect(0, y0 + hh + h * .002, w, h * .004); }, false);
   const m = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, depthWrite: false, fog: false })); m.renderOrder = -1; m.frustumCulled = false; W.g.add(m); W.sky = m;
   // Ra in his boat, sailing slowly round the sky
   const bt = tex(512, 256, (x) => { x.lineJoin = 'round'; x.lineWidth = 7; x.strokeStyle = INK; x.fillStyle = YEL; x.beginPath(); x.moveTo(20, 150); x.quadraticCurveTo(256, 250, 492, 150); x.quadraticCurveTo(470, 210, 420, 196); x.lineTo(92, 196); x.quadraticCurveTo(42, 210, 20, 150); x.fill(); x.stroke(); x.fillStyle = TURQ; x.fillRect(120, 180, 270, 10);
