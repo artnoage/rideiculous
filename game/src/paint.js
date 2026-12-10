@@ -1,7 +1,7 @@
 // Paintings you can drive in. brush() = strokes that stick to a surface; ArtPass = repaints the finished picture (1 oil, 2 ink and paper).
 import * as THREE from 'three';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { LOW } from './quality.js';
+import { LOW, HQ } from './quality.js';
 
 export const HASH = 'float bh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}';
 // GLSL: vec3 <name>(vec2 g, float t, vec3 under, float amt). g is in stroke cells. dir(c) gives a stroke's direction, pal(c, r) its colour; t > 0 lets strokes travel along the flow.
@@ -25,7 +25,7 @@ export class ArtPass extends Pass {
     this.un = () => ({ tex: val(null), ori: val(this.a.texture), px: val(new THREE.Vector2()), t: val(0), cell: val(10), keep: val(.12) }); this.oil = mat(OIL, this.un()); this.ink = mat(INK, this.un()); this.own = {}; }
   // mode 3: a course's own repaint (same uniforms as OIL; `ori` holds the picture's edge directions). HASH is prepended.
   custom(id, src) { this.cm = this.own[id] ||= mat(HASH + src, this.un()); }
-  setSize(w, h) { this.w = w; this.h = h; const k = LOW ? 6 : 4; for (const r of [this.a, this.b]) r.setSize(Math.max(4, Math.ceil(w / k)), Math.max(4, Math.ceil(h / k))); }
+  setSize(w, h) { this.w = w; this.h = h; const k = LOW ? 6 : HQ ? 2 : 4; for (const r of [this.a, this.b]) r.setSize(Math.max(4, Math.ceil(w / k)), Math.max(4, Math.ceil(h / k))); }
   run(R, m, to) { R.setRenderTarget(to); this.q.material = m; this.q.render(R); }
   render(R, write, read, dt) { const { oil, ink, ten, blur, a, b } = this, m = this.mode === 1 ? oil : this.mode === 3 ? this.cm : ink, U = m.uniforms, s = read.texture;
     if (this.mode !== 2) { ten.uniforms.tex.value = s; ten.uniforms.px.value.set(1.5 / a.width, 1.5 / a.height).multiplyScalar(.6); this.run(R, ten, a); blur.uniforms.tex.value = a.texture; blur.uniforms.d.value.set(1 / a.width, 0); this.run(R, blur, b); blur.uniforms.tex.value = b.texture; blur.uniforms.d.value.set(0, 1 / a.height); this.run(R, blur, a); }
